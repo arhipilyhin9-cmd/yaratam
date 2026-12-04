@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gbVLp53we6t/zvhyVqwVvEb7dXbjHMftmq3gY1yaU0A=' 'sha256-p0TowjC/wzGzsHwlHs3aW37FTFb+tN7A0GoM9978Pn8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m2MGvhbIp0KrO5mTljfIrGHEEQsKc0u7xoslBMOxsw4=' 'sha256-p0TowjC/wzGzsHwlHs3aW37FTFb+tN7A0GoM9978Pn8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Демо · Яратам Flowers — цветы с доставкой по Казани, подбор букета под ваш бюджет</title>
 <meta name="description" content="Цветочный магазин на Сахарова, 15 (Азино-1). Назовите сумму и повод — флорист подберёт букет. Заказ в MAX, WhatsApp или Telegram.">
@@ -106,15 +106,16 @@ p{text-wrap:pretty}
 .hero-in{display:grid}
 .hero-in>*{min-width:0}
 .cover{position:relative;margin:0}
-.cv-ph{position:relative;height:clamp(320px,90vw,380px);overflow:hidden;background:var(--blush)}
-.cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transform:scale(1.035);transition:opacity .5s ease,transform 1.1s var(--ease)}
+/* фото обложки — кадр 3:4 с букетом целиком; показывается без обрезки (contain), по бокам молочное поле */
+.cv-ph{--cvh:clamp(300px,87vw,360px);position:relative;height:var(--cvh);overflow:hidden;background:var(--milk)}
+.cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;opacity:0;transform:scale(1.035);transition:opacity .5s ease,transform 1.1s var(--ease)}
 .cv-img.on{opacity:1;transform:none}
-.cv-credit{position:absolute;right:12px;top:12px;font:500 12px/1 var(--fb);color:#fff;background:rgba(18,36,22,.6);padding:6px 9px;border-radius:999px}
+.cv-credit{position:absolute;right:max(12px,calc(50% - var(--cvh) * .375 + 10px));top:12px;font:500 12px/1 var(--fb);color:#fff;background:rgba(18,36,22,.7);padding:6px 9px;border-radius:999px}
 .cv-none{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;gap:14px;padding:28px 24px 64px;background:var(--blush);color:var(--gd)}
 .cv-none svg{width:46px;height:46px;color:var(--g)}
 .cv-none p{font-size:15.5px;max-width:34ch}
 .cv-none b{display:block;font:400 24px/1.15 var(--fd);margin-bottom:6px}
-.cv-cap{position:relative;z-index:2;margin:-26px 0 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 12px;padding:14px 16px 0;background:var(--cream);color:var(--gd);transition:opacity .3s}
+.cv-cap{position:relative;z-index:2;margin:0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 12px;padding:14px 16px 0;background:var(--cream);color:var(--gd);transition:opacity .3s}
 .cv-no{grid-column:1;font:500 12px/1.2 var(--fb);color:var(--mute)}
 .cv-t{grid-column:1;font:600 15.5px/1.25 var(--fb)}
 .cv-pr{grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:2px}
@@ -410,7 +411,7 @@ legend{display:flex;align-items:center;font:400 20px/1.2 var(--fd);color:var(--g
 .ol-card li::before{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border:1.5px solid #B07A1A;border-radius:4px}
 
 /* ===== ширины ===== */
-@media (min-width:420px){.hero h1{font-size:40px}.cv-ph{height:420px}}
+@media (min-width:420px){.hero h1{font-size:40px}.cv-ph{--cvh:400px}}
 @media (min-width:640px){
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid-works{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -419,8 +420,8 @@ legend{display:flex;align-items:center;font:400 20px/1.2 var(--fd);color:var(--g
   .grid-rev{columns:2}
   .hide-s,.hdr-where .hide-s,.send .btn span.hide-s{display:inline}
   .tiles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .cv-ph{height:560px}
-  .cv-cap{margin:-32px 0 0;padding:18px 24px 0}
+  .cv-ph{--cvh:560px}
+  .cv-cap{margin:0;padding:18px 24px 0}
   .hero-txt{padding:14px 24px 40px}
 }
 @media (min-width:900px){
@@ -455,16 +456,15 @@ legend{display:flex;align-items:center;font:400 20px/1.2 var(--fd);color:var(--g
   .hdr-nav a{text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
   .hdr-nav a:hover{background:var(--blush);color:var(--gd)}
   .h2{font-size:46px}
-  /* первый экран: фото до левого края (не шире 720 px — ширина исходника), справа кремовый лист.
-     Лист начинается ниже верхнего края (ступень) и левым прямым краем заходит на фото; подпись — его продолжение
-     внизу снимка. Лист уходит вниз и переходит в раздел подбора того же кремового цвета. */
-  .hero-in{grid-template-columns:minmax(0,min(46%,720px)) minmax(0,1fr);align-items:stretch}
-  .hero{background:linear-gradient(var(--milk) 0 40px,var(--cream) 40px)}
+  .hero-in{grid-template-columns:minmax(0,max(440px,min(40vw,640px,calc((100vh - 220px) * .75)))) minmax(0,1fr);align-items:center}
+  /* фото — колонка 3:4 одним прямым краем на всю высоту кадра; ширина по детализации исходника и высоте экрана,
+     чтобы под фото поместилась подпись с ценой. Текст, суммы и подпись целиком на кремовом поле, на фото не заходят. */
+  .hero{background:var(--cream)}
   .cover{align-self:start}
-  .cv-ph{height:clamp(560px,calc(100vh - 104px),880px)}
+  .cv-ph{height:auto;aspect-ratio:3/4}
   .cv-credit{right:auto;left:12px}
-  .cv-cap{position:absolute;left:auto;right:0;bottom:0;margin:0;width:min(400px,64%);padding:18px 22px 20px 24px}
-  .hero-txt{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;margin:40px 0 0 -56px;padding:52px var(--pad) 56px 120px}
+  .cv-cap{padding:16px 20px 22px 24px}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:40px var(--pad) 48px clamp(48px,5vw,104px)}
   .hero-txt>*{max-width:900px}
   .hero h1{font-size:clamp(54px,4.6vw,86px);line-height:1.24}
   .hero .lead{font-size:18px;margin-top:18px}
@@ -524,7 +524,6 @@ legend{display:flex;align-items:center;font:400 20px/1.2 var(--fd);color:var(--g
   .hdr-ch{display:flex;gap:6px}
   .ch-pill{font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--gd)}
   .ch-pill:hover{border-color:var(--g)}
-  .hero-in{grid-template-columns:minmax(0,min(48%,720px)) minmax(0,1fr)}
   .cards{gap:36px 22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cv-img{transform:none}}
@@ -600,8 +599,8 @@ h3{text-wrap:balance}
   <div class="hero-in">
     <figure class="cover" id="cover">
       <div class="cv-ph">
-        <img class="cv-img on" id="cvA" src="img/b26-720.webp" width="720" height="900" alt="Белое и розовое" fetchpriority="high" decoding="async">
-        <img class="cv-img" id="cvB" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="720" height="900" alt="" decoding="async">
+        <img class="cv-img on" id="cvA" src="img/b05-cover.webp" width="720" height="960" alt="Корзина хризантем" fetchpriority="high" decoding="async">
+        <img class="cv-img" id="cvB" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="720" height="960" alt="" decoding="async">
         <span class="cv-credit" id="cvCredit">Фото магазина</span>
         <div class="cv-none" id="cvNone" hidden>
           <svg aria-hidden="true"><use href="#tulip"/></svg>
@@ -610,9 +609,9 @@ h3{text-wrap:balance}
         </div>
       </div>
       <figcaption class="cv-cap" id="cvCap" aria-live="polite">
-        <span class="cv-no" id="cvNo">Пример работы · №&nbsp;26</span>
-        <b class="cv-t" id="cvTitle">Белое и розовое</b>
-        <span class="cv-pr"><b id="cvPrice">3 500 ₽</b> <span class="approx">ориентир, уточните</span></span>
+        <span class="cv-no" id="cvNo">Пример работы · №&nbsp;05</span>
+        <b class="cv-t" id="cvTitle">Корзина хризантем</b>
+        <span class="cv-pr"><b id="cvPrice">4 800 ₽</b> <span class="approx">ориентир, уточните</span></span>
         <button type="button" class="cv-want" id="cvWant">Хочу похожий <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </figcaption>
     </figure>
@@ -1233,7 +1232,7 @@ h3{text-wrap:balance}
   </div>
 </footer>
 
-<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "bouquets": [{"id": "23", "title": "Ромашковые хризантемы", "price": 1450, "styles": ["light", "chrys"], "img": "img/b23-720.webp", "credit": "Фото магазина"}, {"id": "01", "title": "Красные розы в сумке", "price": 1550, "styles": ["bright", "roses", "basket"], "img": "img/b01-720.webp", "credit": "Фото покупателя"}, {"id": "02", "title": "Сборный в белой плёнке", "price": 2500, "styles": ["tender", "chrys"], "img": "img/b02-720.webp", "credit": "Фото магазина"}, {"id": "04", "title": "Розовый объёмный букет", "price": 2700, "styles": ["bright"], "img": "img/b04-720.webp", "credit": "Фото магазина"}, {"id": "26", "title": "Белое и розовое", "price": 3500, "styles": ["tender", "chrys"], "img": "img/b26-720.webp", "credit": "Фото магазина"}, {"id": "25", "title": "Хризантемы в розовом", "price": 4000, "styles": ["tender", "chrys"], "img": "img/b25-720.webp", "credit": "Фото магазина"}, {"id": "05", "title": "Корзина хризантем", "price": 4800, "styles": ["tender", "chrys", "basket"], "img": "img/b05-720.webp", "credit": "Фото магазина"}, {"id": "03", "title": "25 роз под ленту", "price": 7500, "styles": ["light", "roses"], "img": "img/b03-720.webp", "credit": "Фото магазина"}], "coverDefault": "26", "styleTitles": {"20": "Сборный букет с гортензией", "22": "Большой букет с лилиями", "30": "Шляпная коробка с открыткой", "28": "Корзина с розами и гортензией", "27": "Красные и белые розы в крафте", "21": "Композиция в корзине", "15": "Гвоздики с эвкалиптом", "17": "Охапка белых хризантем", "18": "Небольшой букет в сером крафте", "06": "Корзина с лилиями", "16": "Жёлто-фиолетовый букет", "24": "Маленькая композиция в коробке"}, "styles": {"tender": "Нежный", "bright": "Яркий", "light": "Белый и светлый", "roses": "Розы", "chrys": "Хризантемы", "basket": "Корзина или коробка"}, "bride": 4500, "owner": {"_note": "Показывается только в режиме разбора (?owner=1 или кнопка в подвале). В покупательском интерфейсе этих текстов нет.", "notes": {"hero": "С телефона за несколько секунд видно: что продаёте, где вы, порядок цен и как написать. Не стена из кнопок, как у Крокус Фло, а один понятный путь.", "picker": "Главная фишка: подбор под сумму, как в отзывах («помогают подобрать вариант в рамках заданной суммы»). Не каталог с остатками — вам не нужно каждый день обновлять сайт. Дороже бюджета букеты не показываются без согласия покупателя.", "order": "Сайт ничего не принимает и не хранит: собирает готовое сообщение и открывает ваш чат. Покупателю не нужно объяснять заново, флорист сразу видит сумму, повод, время и номер фото. Просьба о фото перед отправкой включена — это закрывает претензию «не такой, как на фото».", "styles": "Фото без цены — отдельно, как примеры стиля. Кнопка спрашивает цену похожего, а не обещает точный повтор.", "stems": "Поштучные цены из прайса Яндекса с пометкой «ориентир». Букеты по стеблям не пересчитываются.", "remote": "Отдельный сценарий для тех, кто дарит из другого города: в отзывах таких заказов два, и это заказы без торга по цене.", "reviews": "Только подтверждённое: оценка и награда с датой и ссылкой, отзывы дословно, имена сотрудниц убраны до вашего согласия.", "contacts": "Адрес с ориентиром, часы, оба номера, доступная среда. Карта открывается ссылкой — страница не грузит сторонние сервисы."}, "questions": [{"group": "Цены", "q": "Актуальны ли цены на 8 фото (1 450 – 7 500 ₽) и прайс Яндекса (розы 250 ₽, гортензия 650 ₽ и т. д.)? Что устарело?"}, {"group": "Цены", "q": "Пришлите 15–25 фото букетов в исходном качестве с актуальными ценами."}, {"group": "Доставка", "q": "Цена доставки, зона, сколько минут реально, есть ли бесплатный порог, возите ли раньше 9:00?"}, {"group": "Доставка", "q": "Можно ли писать «доставка от 30 минут» (как в названии канала MAX)? Пока на сайте этого нет."}, {"group": "Доставка", "q": "Фото букета перед отправкой делаете всегда, по просьбе или не всегда получается?"}, {"group": "Контакты", "q": "Куда принимать заказы с сайта: MAX, WhatsApp, Telegram или телефон? Какой мессенджер главный, в каком порядке кнопки?"}, {"group": "Контакты", "q": "Какой номер главный: +7 987 405-96-69 или +7 917 269-63-45?"}, {"group": "Контакты", "q": "Нужны ли на сайте ссылки на Яндекс Цветы и Flowwow?"}, {"group": "Права", "q": "Разрешение на фото покупателей из отзывов (10 фото на сайте) и на ваши фото из карточки Яндекса."}, {"group": "Права", "q": "Можно ли называть сотрудниц по имени (в отзывах — Дамира и Зарина)?"}, {"group": "Юрданные", "q": "ИП или самозанятый, ФИО, ИНН — для подвала и политики конфиденциальности."}, {"group": "Открытка", "q": "Открытка бесплатная? Подписываете ли на татарском?"}, {"group": "Татарские тексты", "q": "Проверьте фразы: «Яратам сине», «Туган көнең белән!» и подпись «„Яратам“ по-татарски — „люблю“». Так вы объясняете название?"}, {"group": "Логотип", "q": "Есть ли логотип в векторе (SVG, PDF, AI)? В демо — очищенный растр с Яндекса."}, {"group": "Название", "q": "«Студия цветов «Яратам»» с номером +7 917 939-04-55 (VK, Instagram flowers_yaratam, ул. Мусина) — это вы? Если нет, это путаница в поиске, сайт закрепит «Яратам Flowers, Сахарова 15»."}, {"group": "Оплата", "q": "Рассрочка из карточки Яндекса — правда есть? Пока на сайте её нет."}]}, "budgets": [2000, 3000, 5000, 8000]}</script>
+<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "bouquets": [{"id": "23", "title": "Ромашковые хризантемы", "price": 1450, "styles": ["light", "chrys"], "img": "img/b23-cover.webp", "credit": "Фото магазина"}, {"id": "01", "title": "Красные розы в сумке", "price": 1550, "styles": ["bright", "roses", "basket"], "img": "img/b01-cover.webp", "credit": "Фото покупателя"}, {"id": "02", "title": "Сборный в белой плёнке", "price": 2500, "styles": ["tender", "chrys"], "img": "img/b02-cover.webp", "credit": "Фото магазина"}, {"id": "04", "title": "Розовый объёмный букет", "price": 2700, "styles": ["bright"], "img": "img/b04-cover.webp", "credit": "Фото магазина"}, {"id": "26", "title": "Белое и розовое", "price": 3500, "styles": ["tender", "chrys"], "img": "img/b26-cover.webp", "credit": "Фото магазина"}, {"id": "25", "title": "Хризантемы в розовом", "price": 4000, "styles": ["tender", "chrys"], "img": "img/b25-cover.webp", "credit": "Фото магазина"}, {"id": "05", "title": "Корзина хризантем", "price": 4800, "styles": ["tender", "chrys", "basket"], "img": "img/b05-cover.webp", "credit": "Фото магазина"}, {"id": "03", "title": "25 роз под ленту", "price": 7500, "styles": ["light", "roses"], "img": "img/b03-cover.webp", "credit": "Фото магазина"}], "coverDefault": "05", "styleTitles": {"20": "Сборный букет с гортензией", "22": "Большой букет с лилиями", "30": "Шляпная коробка с открыткой", "28": "Корзина с розами и гортензией", "27": "Красные и белые розы в крафте", "21": "Композиция в корзине", "15": "Гвоздики с эвкалиптом", "17": "Охапка белых хризантем", "18": "Небольшой букет в сером крафте", "06": "Корзина с лилиями", "16": "Жёлто-фиолетовый букет", "24": "Маленькая композиция в коробке"}, "styles": {"tender": "Нежный", "bright": "Яркий", "light": "Белый и светлый", "roses": "Розы", "chrys": "Хризантемы", "basket": "Корзина или коробка"}, "bride": 4500, "owner": {"_note": "Показывается только в режиме разбора (?owner=1 или кнопка в подвале). В покупательском интерфейсе этих текстов нет.", "notes": {"hero": "С телефона за несколько секунд видно: что продаёте, где вы, порядок цен и как написать. Не стена из кнопок, как у Крокус Фло, а один понятный путь. Фото обложки: в карточке Яндекса есть только копии 720×1280, поэтому для обложки применён апскейл Real-ESRGAN ×2 — полностью у № 23, 02, 04, 03 и наполовину, в смеси с исходником, у № 01, 26, 25, 05 (у белых хризантем и надписи на пакете полная модель сглаживала детали). Состав букетов не менялся, ничего не дорисовано. На запуск нужны оригиналы фото с вашего телефона: с ними апскейл не понадобится.", "picker": "Главная фишка: подбор под сумму, как в отзывах («помогают подобрать вариант в рамках заданной суммы»). Не каталог с остатками — вам не нужно каждый день обновлять сайт. Дороже бюджета букеты не показываются без согласия покупателя.", "order": "Сайт ничего не принимает и не хранит: собирает готовое сообщение и открывает ваш чат. Покупателю не нужно объяснять заново, флорист сразу видит сумму, повод, время и номер фото. Просьба о фото перед отправкой включена — это закрывает претензию «не такой, как на фото».", "styles": "Фото без цены — отдельно, как примеры стиля. Кнопка спрашивает цену похожего, а не обещает точный повтор.", "stems": "Поштучные цены из прайса Яндекса с пометкой «ориентир». Букеты по стеблям не пересчитываются.", "remote": "Отдельный сценарий для тех, кто дарит из другого города: в отзывах таких заказов два, и это заказы без торга по цене.", "reviews": "Только подтверждённое: оценка и награда с датой и ссылкой, отзывы дословно, имена сотрудниц убраны до вашего согласия.", "contacts": "Адрес с ориентиром, часы, оба номера, доступная среда. Карта открывается ссылкой — страница не грузит сторонние сервисы."}, "questions": [{"group": "Цены", "q": "Актуальны ли цены на 8 фото (1 450 – 7 500 ₽) и прайс Яндекса (розы 250 ₽, гортензия 650 ₽ и т. д.)? Что устарело?"}, {"group": "Цены", "q": "Пришлите 15–25 фото букетов в исходном качестве с актуальными ценами."}, {"group": "Доставка", "q": "Цена доставки, зона, сколько минут реально, есть ли бесплатный порог, возите ли раньше 9:00?"}, {"group": "Доставка", "q": "Можно ли писать «доставка от 30 минут» (как в названии канала MAX)? Пока на сайте этого нет."}, {"group": "Доставка", "q": "Фото букета перед отправкой делаете всегда, по просьбе или не всегда получается?"}, {"group": "Контакты", "q": "Куда принимать заказы с сайта: MAX, WhatsApp, Telegram или телефон? Какой мессенджер главный, в каком порядке кнопки?"}, {"group": "Контакты", "q": "Какой номер главный: +7 987 405-96-69 или +7 917 269-63-45?"}, {"group": "Контакты", "q": "Нужны ли на сайте ссылки на Яндекс Цветы и Flowwow?"}, {"group": "Права", "q": "Разрешение на фото покупателей из отзывов (10 фото на сайте) и на ваши фото из карточки Яндекса."}, {"group": "Права", "q": "Можно ли называть сотрудниц по имени (в отзывах — Дамира и Зарина)?"}, {"group": "Юрданные", "q": "ИП или самозанятый, ФИО, ИНН — для подвала и политики конфиденциальности."}, {"group": "Открытка", "q": "Открытка бесплатная? Подписываете ли на татарском?"}, {"group": "Татарские тексты", "q": "Проверьте фразы: «Яратам сине», «Туган көнең белән!» и подпись «„Яратам“ по-татарски — „люблю“». Так вы объясняете название?"}, {"group": "Логотип", "q": "Есть ли логотип в векторе (SVG, PDF, AI)? В демо — очищенный растр с Яндекса."}, {"group": "Название", "q": "«Студия цветов «Яратам»» с номером +7 917 939-04-55 (VK, Instagram flowers_yaratam, ул. Мусина) — это вы? Если нет, это путаница в поиске, сайт закрепит «Яратам Flowers, Сахарова 15»."}, {"group": "Оплата", "q": "Рассрочка из карточки Яндекса — правда есть? Пока на сайте её нет."}]}, "budgets": [2000, 3000, 5000, 8000]}</script>
 <script>
 /* Яратам Flowers — подбор под бюджет и готовое сообщение флористу.
    Ничего не отправляет, не хранит (нет cookies, localStorage, запросов) и не притворяется, что заявка ушла. */
