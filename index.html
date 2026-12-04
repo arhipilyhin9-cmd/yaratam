@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gbVLp53we6t/zvhyVqwVvEb7dXbjHMftmq3gY1yaU0A=' 'sha256-p0TowjC/wzGzsHwlHs3aW37FTFb+tN7A0GoM9978Pn8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Демо · Яратам Flowers — цветы с доставкой по Казани, подбор букета под ваш бюджет</title>
+<meta name="description" content="Цветочный магазин на Сахарова, 15 (Азино-1). Назовите сумму и повод — флорист подберёт букет. Заказ в MAX, WhatsApp или Telegram.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FBF3DE">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Яратам Flowers — демо, визуальный заход 1.5.
+   Палитра 60/30/10: светлые «бумаги» (кремовый #FBF3DE из логотипа и румяный #F4E1DE, снятый с упаковки букетов) /
+   зелёный из логотипа (шапка текста, тёмные разделы) / терракота #B04420 только на действиях.
+   Золото #E9AE48 — только тонкие линии и тюльпан-мотив, никогда не текст на зелёном. */
+@font-face{font-family:"Prata";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prata-cyrillic-ext-400-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Prata";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prata-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Prata";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/prata-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2212,U+FEFF}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --g:#2D6737;--gd:#1F4A29;--gx:#163A1F;
+  --cream:#FBF3DE;--paper:#FFFBF2;--line:#E3D5B5;
+  --blush:#F4E1DE;--blush2:#E9CBC4;--rose:#F2C4BA;
+  --t:#B04420;--t2:#93361A;--gold:#E9AE48;
+  --ink:#1E2B20;--mute:#5A4E47;--on-g:#FBF3DE;--on-g2:#D3E3CE;
+  --fd:"Prata","Onest",Georgia,serif;--fb:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(16px,3vw,56px);--r:14px;--ease:cubic-bezier(.16,1,.3,1);
+  --tul:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath fill='%23E9AE48' d='M2.5 7.5c3.2.4 5.9 2 7.9 4.6C11.6 8.4 13.9 5.2 17 2.5c3.1 2.7 5.4 5.9 6.6 9.6 2-2.6 4.7-4.2 7.9-4.6.4 11.6-5.2 20-14.5 20S2.1 19.1 2.5 7.5z'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--cream);color:var(--ink);font:400 15.5px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-synthesis:none}
+::selection{background:var(--rose);color:var(--gx)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul,ol{list-style:none}
+input{caret-color:var(--g);accent-color:var(--g)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:6px}
+.dark :focus-visible,.demo-bar :focus-visible{outline-color:var(--rose)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{top:8px}
+.w{max-width:1760px;margin:0 auto;padding:0 var(--pad)}
+.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+[hidden]{display:none!important}
+.h2{font:400 31px/1.08 var(--fd);color:var(--gd);letter-spacing:-.012em;text-wrap:balance}
+.sub{color:var(--mute);max-width:60ch;margin-top:10px;text-wrap:pretty}
+p{text-wrap:pretty}
+.approx{display:inline-block;font:500 12px/1.25 var(--fb);color:var(--mute);white-space:nowrap}
+/* мотив: тюльпан из логотипа — номера шагов, разделитель, подпись открытки */
+.num{position:relative;display:inline-grid;place-items:center;width:36px;height:32px;flex:none;margin-right:10px;padding-top:9px;font:700 14px/1 var(--fb);color:var(--gx);background:var(--tul) center/contain no-repeat}
+.dark .h2{color:var(--cream)}
+.dark .sub{color:var(--on-g2)}
+.rule{display:block;width:120px;height:24px;color:var(--gold)}
+
+/* кнопки: терракота — только действие */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15.5px/1.15 var(--fb);text-decoration:none;text-align:center;border:1.5px solid transparent;transition:background-color .18s,color .18s,border-color .18s,transform .18s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-t{background:var(--t);color:#fff}
+.btn-t:hover{background:var(--t2)}
+.btn-o{border-color:var(--t);color:var(--t);background:transparent}
+.btn-o:hover{background:var(--t);color:#fff}
+.btn-g{border-color:rgba(31,74,41,.35);color:var(--gd);background:transparent}
+.btn-g:hover{border-color:var(--gd)}
+.btn-c{background:var(--cream);color:var(--gd)}
+.btn-c:hover{background:#fff}
+.btn-s{min-height:42px;padding:0 16px;font-size:14.5px}
+.link-btn,.link-arr{display:inline-flex;align-items:center;gap:6px;color:var(--gd);font-weight:600;font-size:14.5px;text-decoration:underline;text-decoration-color:rgba(31,74,41,.35)}
+.link-btn:hover,.link-arr:hover{text-decoration-color:currentColor}
+
+/* демо-полоса и шапка */
+.demo-bar{background:var(--gx);color:var(--on-g2);font-size:12px;line-height:1.3}
+.demo-bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;padding-top:4px;padding-bottom:4px}
+.demo-bar b{color:var(--cream);font-weight:600}
+.demo-own{color:var(--cream);font-weight:600;white-space:nowrap}
+.owner .demo-bar{background:#5B3A0E}
+.owner .demo-bar,.owner .demo-own{color:#fff}
+.hdr{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.logo{flex:none;display:block}
+.logo img{height:52px;width:auto}
+.hdr-where{display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.3;color:var(--mute);min-width:0}
+.hdr-where span{white-space:nowrap;display:flex;align-items:center;gap:4px}
+.hdr-where .ic{width:14px;height:14px;color:var(--g)}
+.hide-s,.hdr-where .hide-s{display:none}
+.hdr-nav{display:none}
+.hdr-act{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hdr-tel{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);text-decoration:none}
+.hdr-tel span{display:none}
+.hdr-ch{display:none}
+.hdr-cta{min-height:44px;padding:0 18px}
+
+/* ===== первый экран: живая витрина бюджета ===== */
+.hero{position:relative;background:var(--gd);color:var(--on-g)}
+.hero-in{display:grid}
+.hero-in>*{min-width:0}
+.cover{position:relative;margin:0}
+.cv-ph{position:relative;height:clamp(330px,98vw,400px);overflow:hidden;background:#33573B}
+.cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transform:scale(1.035);transition:opacity .5s ease,transform 1.1s var(--ease)}
+.cv-img.on{opacity:1;transform:none}
+.cv-credit{position:absolute;right:12px;top:12px;font:500 12px/1 var(--fb);color:#fff;background:rgba(18,36,22,.6);padding:6px 9px;border-radius:999px}
+.cv-none{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;gap:14px;padding:28px 24px 64px;background:var(--blush);color:var(--gd)}
+.cv-none svg{width:46px;height:46px;color:var(--g)}
+.cv-none p{font-size:15.5px;max-width:34ch}
+.cv-none b{display:block;font:400 24px/1.15 var(--fd);margin-bottom:6px}
+.cv-cap{position:relative;z-index:2;margin:-38px 12px 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 12px;padding:10px 12px 10px 14px;background:var(--blush);color:var(--gd);border-radius:var(--r);box-shadow:0 14px 30px -18px rgba(0,0,0,.55);transition:opacity .3s}
+.cv-no{grid-column:1;font:500 12px/1.2 var(--fb);color:var(--mute)}
+.cv-t{grid-column:1;font:600 15.5px/1.25 var(--fb)}
+.cv-pr{grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:2px}
+.cv-pr b{font:400 23px/1.1 var(--fd);white-space:nowrap}
+.cv-pr .approx{color:#6A4C45}
+.cv-want{grid-column:2;grid-row:1/4;align-self:center;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--t);color:var(--t);font:600 14px/1.1 var(--fb);white-space:nowrap;transition:background-color .18s,color .18s}
+.cv-want:hover{background:var(--t);color:#fff}
+.cv-want .ic{width:16px;height:16px}
+.cover.none .cv-cap{display:none}
+.cover.swap .cv-cap{opacity:.25}
+.hero-txt{padding:16px 16px 34px}
+.hero h1{font:400 36px/1.04 var(--fd);letter-spacing:-.015em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero .lead{color:var(--on-g2);margin-top:8px;font-size:15.5px;max-width:44ch}
+.budget{margin-top:14px}
+.budget-l{display:flex;align-items:center;font:600 14.5px/1.2 var(--fb);color:var(--cream);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(31,74,41,.28);background:var(--paper);font:500 15px/1 var(--fb);color:var(--ink);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .15s var(--ease)}
+.chip:hover{border-color:var(--g)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--gd);border-color:var(--gd);color:var(--cream)}
+.hero .chip{background:transparent;border-color:rgba(251,243,222,.45);color:var(--cream)}
+.hero .chip:hover{border-color:var(--cream)}
+.hero .chip[aria-pressed="true"]{background:var(--blush);border-color:var(--blush);color:var(--gd)}
+.chip-own{gap:4px;padding:0 14px;cursor:text}
+.chip-own input{width:104px;border:0;background:transparent;outline:0;font-weight:500;-moz-appearance:textfield}
+.chip-own input::placeholder{color:inherit;opacity:.8}
+.chip-own input::-webkit-outer-spin-button,.chip-own input::-webkit-inner-spin-button{-webkit-appearance:none}
+.hero .chip-own:focus-within{border-color:var(--cream);box-shadow:0 0 0 2px rgba(242,196,186,.5)}
+.hero .chip-own.on{background:var(--blush);border-color:var(--blush);color:var(--gd)}
+.strip{display:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px}
+.trust a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--cream)}
+.trust a:hover{text-decoration:underline}
+.trust .ic{color:var(--gold)}
+.trust b{font-weight:700}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.quick-l{flex-basis:100%;font-size:14px;color:var(--on-g2)}
+.qpill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(251,243,222,.4);color:var(--cream);font:600 14px/1 var(--fb);text-decoration:none;white-space:nowrap}
+.qpill:hover{border-color:var(--cream)}
+.qpill .ic{width:16px;height:16px}
+
+/* ===== подбор: повод, стиль, примеры ===== */
+.pick{background:var(--blush);padding:30px 0 46px}
+.pick-grid{display:grid;gap:26px}
+.pick-grid>*{min-width:0}
+.picker{display:grid;gap:18px}
+.picker>*{min-width:0}
+.pk-h{display:flex;align-items:center;font:400 21px/1.2 var(--fd);color:var(--gd);margin-bottom:10px}
+.pk-h small{font:500 13px/1 var(--fb);color:var(--mute);margin-left:8px}
+.pick .chip:not([aria-pressed="true"]){background:var(--paper)}
+.scroll-s{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 4px;scroll-padding:0 var(--pad)}
+.scroll-s::-webkit-scrollbar{display:none}
+.pk-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.pk-skip{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;color:var(--gd);font-weight:600;text-decoration:underline;text-decoration-color:rgba(31,74,41,.35)}
+.pk-skip:hover{text-decoration-color:currentColor}
+.res-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:16px;padding-top:22px;border-top:1px solid var(--blush2)}
+.res-head h2{display:block}
+.res-n{font:500 15px/1 var(--fb);color:var(--mute)}
+.res-n{white-space:nowrap}
+.res-n::before{content:"· "}
+.res-note{font-size:14px;color:var(--mute);max-width:64ch}
+.res-note b{color:var(--gd);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.card-ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--blush2)}
+.card-ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .card-ph img{transform:scale(1.03)}
+.card.sel .card-ph{box-shadow:0 0 0 3px var(--gd)}
+.ph-no{position:absolute;left:8px;top:8px;background:rgba(255,251,242,.88);color:var(--gd);font:600 12px/1 var(--fb);padding:5px 8px;border-radius:999px}
+.tag-style,.tag-above{position:absolute;right:8px;font:600 12px/1 var(--fb);padding:6px 9px;border-radius:999px}
+.tag-style{top:8px;background:var(--gd);color:var(--cream)}
+.tag-above{bottom:8px;background:var(--paper);color:var(--gd);border:1px solid var(--gd)}
+.card-b{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0;flex:1}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.price b{font:400 22px/1.15 var(--fd);color:var(--gd);white-space:nowrap}
+.card h3{font:500 14.5px/1.3 var(--fb);color:var(--ink)}
+.credit{font-size:12px;line-height:1.3;color:var(--mute)}
+.card .credit{margin-bottom:10px}
+.btn-want{margin-top:auto;width:100%}
+.tiles{display:grid;gap:12px;margin-top:22px}
+.tile{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 18px;border-radius:var(--r);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;border:1px solid var(--blush2)}
+.tile p{flex:1 1 240px}
+.tile b{color:var(--gd)}
+.tile-orn{width:30px;height:30px;flex:none;color:var(--g)}
+.tile-florist{background:var(--gd);border-color:var(--gd);color:var(--on-g)}
+.tile-florist b{color:var(--cream)}
+.tile-florist .tile-orn{color:var(--gold)}
+
+/* ===== заказ: тёмный раздел, открытка ===== */
+.order{padding:44px 0 52px;background:var(--gd);color:var(--on-g)}
+.order-grid{display:grid;gap:22px}
+.order-grid>*{min-width:0}
+.steps{display:grid;gap:14px;margin-top:20px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:0 2px;font-size:14.5px;color:var(--on-g2)}
+.steps .num{grid-row:span 2}
+.steps b{display:block;color:var(--cream);font-weight:600;font-size:15.5px}
+.order-form{display:grid;gap:18px;align-content:start;background:var(--cream);color:var(--ink);border-radius:var(--r);padding:20px 18px}
+fieldset{border:0;min-width:0}
+legend{display:flex;align-items:center;font:400 20px/1.2 var(--fd);color:var(--gd);margin-bottom:10px}
+.sel{display:flex;align-items:center;gap:12px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.sel-ph img{width:60px;height:75px;object-fit:cover;border-radius:10px}
+.sel-t{flex:1;min-width:0;font-size:14.5px}
+.sel-t b{font-weight:600}
+.sel-sub{color:var(--mute);font-size:13px;margin-top:2px}
+.sel-sub .pr{color:var(--gd);font-weight:700}
+.sel-x{font-size:13px;color:var(--gd);font-weight:600;text-decoration:underline;align-self:flex-start;min-height:24px}
+.fld{display:grid;gap:5px;font-size:13.5px;color:var(--mute);min-width:0}
+.fld small{font-size:12.5px}
+.fld input{height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px;font-size:15.5px;color:var(--ink);width:100%;min-width:0}
+.fld input:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 2px rgba(45,103,55,.2)}
+.when-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.chip-s{min-height:42px;font-size:14.5px;padding:0 14px}
+.tick{display:flex;align-items:flex-start;gap:10px;font-size:15px;cursor:pointer;padding:2px 0}
+.tick input{width:22px;height:22px;flex:none;margin-top:0}
+.tick span{display:flex;align-items:center;gap:8px}
+.tick .ic{color:var(--g)}
+.order-msg{align-self:start}
+.card-post{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 22px 20px;box-shadow:0 22px 40px -26px rgba(0,0,0,.7)}
+.card-post::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:3px;pointer-events:none;opacity:.8}
+.post-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.post-top svg{width:28px;height:28px;color:var(--g);flex:none}
+.order-msg h3{font:400 22px/1.2 var(--fd);color:var(--gd)}
+.msg{white-space:pre-wrap;word-break:break-word;font:400 15px/1.65 var(--fb);color:var(--ink);min-height:150px;background:repeating-linear-gradient(transparent 0 calc(1.65em - 1px),rgba(31,74,41,.12) calc(1.65em - 1px) 1.65em);background-position:0 -2px}
+.msg:focus-visible{outline-offset:6px}
+.post-sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;margin-top:14px;padding-top:10px;font:400 16px/1.2 var(--fd);color:var(--gd)}
+.post-sign svg{width:22px;height:22px;color:var(--gold)}
+.post-sign small{flex-basis:100%;order:2;text-align:right;font:500 12.5px/1.2 var(--fb);color:var(--mute)}
+.msg-hint{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.send .btn{min-height:54px;padding:6px 14px;border-radius:14px;justify-content:flex-start;text-align:left}
+.send .btn span{display:flex;flex-direction:column;gap:2px}
+.send .btn span.hide-s{display:none}
+.send .btn small{font-weight:500;font-size:12px;opacity:.9}
+.send .btn-l{grid-column:1/-1;min-height:60px;font-size:17px}
+.order-msg .btn-o{border-color:rgba(251,243,222,.55);color:var(--cream)}
+.order-msg .btn-o:hover{background:var(--cream);color:var(--gd);border-color:var(--cream)}
+.order-msg .btn-g{border-color:rgba(251,243,222,.3);color:var(--cream)}
+.order-msg .btn-g:hover{border-color:var(--cream)}
+.status{margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--cream)}
+.status:not(:empty){padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(242,196,186,.45)}
+.fine{margin-top:12px;font-size:13px;color:var(--on-g2)}
+
+/* ===== ещё работы: журнальная мозаика ===== */
+.works{padding:46px 0 54px;background:var(--cream)}
+.sec-head{display:grid;gap:4px;margin-bottom:22px}
+.grid-works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:10px}
+.wcard{position:relative;border-radius:var(--r);overflow:hidden;min-width:0;aspect-ratio:4/5;background:var(--blush)}
+.wcard.big{grid-column:span 2;aspect-ratio:auto;height:min(118vw,520px)}
+.wcard .card-ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.wcard .ph-no{display:none}
+.wcard .card-b{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;gap:1px;background:linear-gradient(rgba(16,34,20,0),rgba(16,34,20,.8) 45%);color:#fff}
+.wcard h3{font:600 14px/1.25 var(--fb);color:#fff}
+.wcard .credit{color:#F1ECE4}
+.wcard .link-btn{margin-top:6px;align-self:flex-start;min-height:34px;padding:0 12px;border-radius:999px;background:var(--paper);color:var(--gd);font-size:13.5px;text-decoration:none}
+.wcard .link-btn:hover{background:#fff}
+.wcard.big h3{font:400 22px/1.15 var(--fd)}
+
+/* ===== поштучно ===== */
+.prices{padding:46px 0 54px;background:var(--blush)}
+.prices-grid{display:grid;gap:22px}
+.prices-grid>*{min-width:0}
+.ptable{width:100%;border-collapse:collapse}
+.ptable th,.ptable td{padding:13px 0;text-align:left;border-bottom:1px solid var(--blush2);vertical-align:baseline}
+.ptable thead th{font:600 13px/1.2 var(--fb);color:var(--mute);padding-top:0}
+.ptable tbody th{font-weight:600;font-size:15.5px;padding-right:12px}
+.ptable tbody th small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.ptable td{text-align:right;white-space:nowrap}
+.ptable td b{font:400 20px/1 var(--fd);color:var(--gd)}
+.ptable .approx{display:block;margin-top:4px}
+.pr-side{display:grid;gap:0;align-content:start}
+.pcard{display:grid;grid-template-columns:32px 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--blush2)}
+.pcard .tile-orn{grid-row:span 3;color:var(--g)}
+.pcard h3{font:400 20px/1.2 var(--fd);color:var(--gd)}
+.pcard .price b{font-size:20px}
+.pc-note{font-size:14px;color:var(--mute)}
+.pcard-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;padding:16px 18px;border-radius:var(--r);background:var(--gd);color:var(--on-g)}
+.pcard-cta p{flex:1 1 200px;font-size:15px}
+
+/* ===== из другого города ===== */
+.remote{position:relative;background:var(--gd);color:var(--on-g);padding:48px 0 54px}
+.remote-grid{display:grid;gap:26px}
+.remote-grid>*{min-width:0}
+.remote .h2{margin-top:0}
+.rpoints{display:grid;gap:10px;margin:18px 0 22px}
+.rpoints li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.rpoints .ic{color:var(--gold);margin-top:2px}
+.remote-q{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.q{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px;padding:18px 0 0;border-top:1px solid rgba(233,174,72,.45);align-content:start}
+.q:has(img){grid-template-columns:120px minmax(0,1fr)}
+.q img{grid-row:span 2;width:120px;height:150px;object-fit:cover;border-radius:10px}
+.q blockquote{font:400 17px/1.45 var(--fd);color:var(--cream)}
+.q figcaption{font-size:13px;color:var(--on-g2)}
+.q a{color:var(--cream)}
+
+/* ===== отзывы ===== */
+.reviews{padding:46px 0 54px;background:var(--cream)}
+.rev-top{display:grid;gap:20px;margin-bottom:26px}
+.rev-score{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.award{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.25 var(--fb);color:var(--gd)}
+.award .ic{color:var(--g);width:28px;height:28px}
+.award small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
+.score{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.score>b{font:400 56px/1 var(--fd);color:var(--gd)}
+.score small{display:block;font-size:12.5px}
+.stars{display:flex;gap:1px;color:var(--gold);margin-bottom:3px}
+.stars .ic{width:17px;height:17px}
+.rev-h .link-arr{margin-top:12px}
+.aspects{display:grid;gap:8px;align-content:start}
+.aspects li{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;font-size:14px}
+.aspects i{height:4px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.aspects i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--g);border-radius:9px}
+.aspects b{text-align:right;font-weight:600;color:var(--gd)}
+.aspects .asp-note{display:block;font-size:12.5px;color:var(--mute)}
+.grid-rev{columns:1;column-gap:34px}
+.rcard{break-inside:avoid;display:flex;flex-direction:column;gap:10px;padding:18px 0 20px;border-top:1px solid var(--line)}
+.rcard .theme{font:600 13px/1.2 var(--fb);color:var(--g)}
+.rcard blockquote{font-size:15.5px;line-height:1.55}
+.rcard:first-child blockquote{font:400 21px/1.4 var(--fd);color:var(--gd)}
+.rcard figcaption{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.rcard figcaption img{width:48px;height:60px;object-fit:cover;border-radius:8px;flex:none}
+.rcard figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.js .rcard.more{display:none}
+.js .grid-rev.all .rcard.more{display:flex}
+.more-btn{margin-top:6px}
+
+/* ===== вопросы и открытка ===== */
+.faq{padding:46px 0 54px;background:var(--blush)}
+.faq-grid{display:grid;gap:28px}
+.faq-grid>*{min-width:0}
+.qa{margin-top:14px}
+.qa details{border-bottom:1px solid var(--blush2);break-inside:avoid}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:15px 0;font-weight:600;font-size:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:12px;height:12px;margin-top:5px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(45deg);transition:transform .2s var(--ease)}
+.qa details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+.qa p{padding:0 0 16px;color:var(--mute);max-width:70ch}
+.phrases{position:relative;align-self:start;background:var(--paper);border-radius:6px;padding:24px 20px 18px;box-shadow:0 20px 40px -30px rgba(70,30,20,.5)}
+.phrases::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:3px;pointer-events:none;opacity:.8}
+.phrases h3{display:flex;align-items:center;gap:10px;font:400 22px/1.2 var(--fd);color:var(--gd)}
+.phrases h3 svg{width:26px;height:26px;color:var(--g)}
+.phrases .sub{font-size:14px;margin-top:6px}
+.phrases ul{display:grid;gap:4px;margin-top:12px}
+.phrase{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding:10px 4px;border-bottom:1px dashed var(--line);transition:color .15s}
+.phrase:hover span{color:var(--g)}
+.phrase span{font:400 20px/1.3 var(--fd);color:var(--gd)}
+.phrase small{font-size:13px;color:var(--mute)}
+.ph-status{font-size:13.5px;color:var(--gd);margin-top:8px;min-height:1em}
+
+/* ===== контакты ===== */
+.contacts{padding:46px 0 54px;background:var(--cream)}
+.ct-grid{display:grid;gap:26px}
+.ct-grid>*{min-width:0}
+.addr{display:flex;gap:12px;margin-top:14px;font-size:14.5px;color:var(--mute)}
+.addr b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.addr .ic{color:var(--g);margin-top:2px}
+.ct-phones{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.ct-phones a{display:inline-flex;align-items:center;gap:8px;font:400 22px/1.2 var(--fd);text-decoration:none;color:var(--gd)}
+.ct-phones .ic{color:var(--g)}
+.ct-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.maps{margin-top:16px;font-size:14px;color:var(--mute)}
+.maps a{color:var(--gd);font-weight:600}
+.ct-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;align-content:start}
+.ct-feat h3{font:400 19px/1.2 var(--fd);color:var(--gd);margin-bottom:6px}
+.ct-feat li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.35;margin-top:6px}
+.ct-feat li::before{content:"";position:absolute;left:1px;top:.45em;width:7px;height:7px;border-radius:50% 0;background:var(--gold);transform:rotate(45deg)}
+.ct-feat .src{grid-column:1/-1;font-size:12.5px;color:var(--mute)}
+.ct-logo{display:grid;justify-items:center;align-content:center;gap:12px;padding:22px;border-radius:var(--r);background:var(--paper)}
+.ct-logo img{width:200px}
+.ct-logo p{font:400 17px/1.3 var(--fd);color:var(--gd);text-align:center}
+
+/* подвал */
+.ftr{position:relative;background:var(--gx);color:var(--on-g2);padding:40px 0 32px;font-size:14px}
+.ftr-in{display:grid;gap:18px}
+.ftr .rule{color:var(--gold);grid-column:1/-1}
+.ftr-brand b{display:block;font:400 24px/1.2 var(--fd);color:var(--cream)}
+.ftr nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.ftr nav a{color:var(--cream);text-decoration:none}
+.ftr nav a:hover{text-decoration:underline}
+.ftr-demo{font-size:13px;max-width:62ch}
+.ftr-demo a{color:var(--cream);font-weight:600}
+
+/* режим владельца */
+.own-note{position:relative;display:block;max-width:820px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#FFF1C9;color:var(--ink);border:1.5px solid #D9A63A;font-size:14px;line-height:1.45}
+.own-note b{display:block;font:700 12px/1.3 var(--fb);color:#6B4A0C;margin-bottom:2px}
+.hero>.own-note{margin:14px 16px}
+.pick-grid>.own-note,.order-grid>.own-note,.prices-grid>.own-note,.remote-grid>.own-note,.ct-grid>.own-note{grid-column:1/-1}
+.owner-list{background:#FFF1C9;padding:40px 0 46px;border-top:3px solid #D9A63A}
+.owner-list .h2{color:#5B3A0E}
+.ol-grid{columns:300px 4;column-gap:14px;margin-top:18px}
+.ol-card{break-inside:avoid;margin-bottom:14px;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #EAD9A8}
+.ol-card h3{font:400 18px/1.2 var(--fd);color:var(--gd);margin-bottom:6px}
+.ol-card li{position:relative;padding-left:24px;margin-top:6px;font-size:14px;line-height:1.4}
+.ol-card li::before{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border:1.5px solid #B07A1A;border-radius:4px}
+
+/* ===== ширины ===== */
+@media (min-width:420px){.hero h1{font-size:40px}.cv-ph{height:440px}}
+@media (min-width:640px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-works{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wcard.big{grid-row:span 2;height:auto}
+  .wcard.big:nth-child(9){grid-row:span 1;aspect-ratio:8/5}
+  .grid-rev{columns:2}
+  .hide-s,.hdr-where .hide-s,.send .btn span.hide-s{display:inline}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .cv-ph{height:560px}
+  .cv-cap{margin:-56px 24px 0;max-width:520px}
+  .hero-txt{padding:26px 24px 40px}
+}
+@media (min-width:900px){
+  .hdr-tel{width:auto;height:auto;border:0;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--ink)}
+  .hdr-tel span{display:inline}
+  .hdr-tel .ic{color:var(--g)}
+  .h2{font-size:40px}
+  .order-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .order-how{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.8fr) 2fr;gap:8px 40px;align-items:start}
+  .order-how .steps{margin-top:0;grid-template-columns:repeat(4,1fr);grid-row:span 2}
+  .prices-grid{grid-template-columns:1.4fr 1fr;align-items:start;gap:28px 48px}
+  .pr-head{grid-column:1/-1}
+  .ct-grid{grid-template-columns:1.2fr 1.4fr}
+  .ct-logo{grid-column:1/-1}
+  .faq-grid{grid-template-columns:1.6fr 1fr;align-items:start;gap:40px}
+  .remote-grid{grid-template-columns:1fr 1.2fr;align-items:center;gap:48px}
+  .rev-top{grid-template-columns:1fr 1fr;align-items:start;gap:24px 48px}
+  .rev-score{grid-column:1/-1}
+  .grid-rev{columns:3}
+}
+@media (min-width:1100px){
+  html{scroll-padding-top:100px}
+  body{font-size:16px}
+  .hdr-in{min-height:76px;gap:24px}
+  .logo img{height:62px}
+  .hdr-nav{display:flex;gap:2px;font-size:15px;font-weight:500}
+  .hdr-nav a{text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
+  .hdr-nav a:hover{background:var(--blush);color:var(--gd)}
+  .h2{font-size:46px}
+  /* первый экран: обложка до левого края, справа заголовок, суммы и лента работ в бюджете */
+  .hero-in{grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:stretch}
+  .cover{display:grid}
+  .cv-ph{height:auto;min-height:clamp(600px,calc(100vh - 104px),880px)}
+  .cv-cap{position:absolute;left:auto;right:-36px;bottom:40px;margin:0;width:min(420px,86%)}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:46px var(--pad) 46px 96px;max-width:960px}
+  .hero h1{font-size:clamp(54px,4.6vw,86px);line-height:1}
+  .hero .lead{font-size:18px;margin-top:18px}
+  .budget{margin-top:30px}
+  .budget-l{font-size:15px}
+  .chip{font-size:16px;min-height:48px;padding:0 20px}
+  .strip{display:block;margin-top:30px}
+  .strip-l{font-size:14px;color:var(--on-g2);margin-bottom:10px}
+  .strip-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:1040px}
+  .sthumb{min-width:0;text-align:left;color:var(--cream)}
+  .sthumb img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,opacity .2s;opacity:.78}
+  .sthumb:hover img{opacity:1}
+  .sthumb.on img{outline-color:var(--rose);opacity:1}
+  .sthumb b{display:block;font:400 16px/1.2 var(--fd);margin-top:6px}
+  .trust{margin-top:28px;font-size:15px}
+  .pick{padding:56px 0 72px}
+  .pick-grid{grid-template-columns:minmax(300px,25%) minmax(0,1fr);gap:24px 56px;align-items:start}
+  .picker{position:sticky;top:110px;gap:26px}
+  .scroll-s{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .res-head{border-top:0;padding-top:0}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+  .order{padding:72px 0 80px}
+  .order-grid{grid-template-columns:minmax(260px,.7fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:32px}
+  .order-how{grid-column:auto;display:block}
+  .order-how .steps{grid-template-columns:1fr;margin-top:24px}
+  .order-form{padding:26px 26px}
+  .card-post{padding:34px 32px 24px}
+  .works,.prices,.remote,.reviews,.faq,.contacts{padding:72px 0 80px}
+  .sec-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px 48px;margin-bottom:30px}
+  .sec-head .sub{margin:0;justify-self:end}
+  .grid-works{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .wcard.big:nth-child(9){grid-column:5/span 2;grid-row:2/span 2;aspect-ratio:auto}
+  .wcard.big .card-b{padding:60px 20px 20px}
+  .wcard.big h3{font-size:28px}
+  .prices-grid{grid-template-columns:minmax(260px,.75fr) minmax(0,1.4fr) minmax(0,1fr);gap:32px 56px}
+  .pr-head{grid-column:auto}
+  .remote-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px}
+  .rev-top{grid-template-columns:auto minmax(0,1fr) minmax(320px,.8fr);gap:24px 56px}
+  .rev-score{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .grid-rev{columns:4;column-gap:40px}
+  .js .rcard.more{display:flex}
+  .more-btn{display:none}
+  .qa{columns:2;column-gap:40px}
+  .faq-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:56px}
+  .ct-grid{grid-template-columns:1.1fr 1.4fr .8fr;gap:48px}
+  .ct-logo{grid-column:auto}
+  .ftr-in{grid-template-columns:auto 1fr;align-items:start;gap:18px 48px}
+  .ftr-demo{grid-column:1/-1}
+}
+@media (min-width:1600px){
+  .hdr-ch{display:flex;gap:6px}
+  .ch-pill{font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--gd)}
+  .ch-pill:hover{border-color:var(--g)}
+  .hero-in{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+  .cards{gap:36px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cv-img{transform:none}}
+input::placeholder{color:var(--mute);opacity:1}
+blockquote,figcaption,li{text-wrap:pretty}
+h3{text-wrap:balance}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="tulip" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.6c1.7 1.9 2.6 3.7 2.4 5.6 1.4-1.3 3-1.9 4.6-1.8-.4 3.8-2.6 6.3-7 7.2-4.4-.9-6.6-3.4-7-7.2 1.6-.1 3.2.5 4.6 1.8-.2-1.9.7-3.7 2.4-5.6z"/>
+      <path fill="var(--paper,#FFFBF2)" opacity=".55" d="M12 7.4c.9 1 1.3 2 1.1 3.1L12 11.6l-1.1-1.1c-.2-1.1.2-2.1 1.1-3.1z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M12 13.6v8"/>
+      <path fill="currentColor" d="M12 20.4c-1.4-2.5-3.6-3.7-6.3-3.6 1 2.3 3.3 3.5 6.3 3.6zm0 0c1.4-2.5 3.6-3.7 6.3-3.6-1 2.3-3.3 3.5-6.3 3.6z"/>
+    </symbol>
+    <symbol id="rule" viewBox="0 0 120 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M0 15.5h22c6.5 0 11-2.4 13.2-6 1.6-2.7.2-5.6-2.4-5.4-2.3.2-2.9 2.9-1.1 3.9"/>
+        <path d="M120 15.5H98c-6.5 0-11-2.4-13.2-6-1.6-2.7-.2-5.6 2.4-5.4 2.3.2 2.9 2.9 1.1 3.9"/>
+      </g>
+      <use href="#tulip" x="48" y="0" width="24" height="24"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11 11 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6C10.4 20.1 3.9 13.6 3.4 5.2A1.6 1.6 0 0 1 5 3.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="11.5" height="11.5" rx="2"/><path d="M5 15.5V6a1.5 1.5 0 0 1 1.5-1.5H16"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 11.5 20.5 4l-4 16-5-5.5-3.2 3V13zM11.5 14.5 20.5 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7 5-2.4 5 2.4-1.6-7"/></g></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#budgetChips">К подбору букета</a>
+
+<div class="demo-bar" id="demoBar">
+  <div class="w">
+    <span><b>Демо-версия</b><span class="hide-s"> для согласования · не опубликована,</span> закрыта от поиска</span>
+    <a class="demo-own" id="ownerLink" href="?owner=1">Разбор для владельца</a>
+  </div>
+</div>
+
+<header class="hdr" id="top">
+  <div class="w hdr-in">
+    <a class="logo" href="#top" aria-label="Яратам Flowers, наверх">
+      <img src="img/logo-280.webp" srcset="img/logo-280.webp 280w, img/logo-560.webp 560w" sizes="(min-width:1100px) 104px, 64px"
+           width="794" height="732" alt="Яратам Flowers">
+    </a>
+    <div class="hdr-where">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Сахарова, 15<span class="hide-s"> · Азино-1</span></span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00–21:00<span class="hide-s">&nbsp;без выходных</span></span>
+    </div>
+    <nav class="hdr-nav" aria-label="Разделы">
+      <a href="#pick">Подбор</a><a href="#examples">Примеры</a><a href="#works">Работы</a><a href="#prices">Поштучно</a><a href="#remote">Из другого города</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+79874059669" aria-label="Позвонить +7 987 405-96-69"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 987 405-96-69</span></a>
+      <span class="hdr-ch">
+<a href="https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA" target="_blank" rel="noopener" data-ch="max" class="ch-pill">MAX</a><a href="https://wa.me/79874059669" target="_blank" rel="noopener" data-ch="whatsapp" class="ch-pill">WhatsApp</a><a href="https://t.me/Yaratamflowerskzn" target="_blank" rel="noopener" data-ch="telegram" class="ch-pill">Telegram</a>      </span>
+      <a class="btn btn-t hdr-cta" href="#order" data-goto-order>Заказать</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ ПЕРВЫЙ ЭКРАН: ЖИВАЯ ВИТРИНА БЮДЖЕТА ============ -->
+<section class="hero dark" id="pick" data-own="hero" aria-labelledby="h1">
+  <div class="hero-in">
+    <figure class="cover" id="cover">
+      <div class="cv-ph">
+        <img class="cv-img on" id="cvA" src="img/b26-720.webp" width="720" height="900" alt="Белое и розовое" fetchpriority="high" decoding="async">
+        <img class="cv-img" id="cvB" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="720" height="900" alt="" decoding="async">
+        <span class="cv-credit" id="cvCredit">Фото магазина</span>
+        <div class="cv-none" id="cvNone" hidden>
+          <svg aria-hidden="true"><use href="#tulip"/></svg>
+          <p><b id="cvNoneT">Под эту сумму фото готовых работ нет</b>Флорист подскажет, что можно собрать, и соберёт индивидуально. Подменять букетом дороже мы не будем.</p>
+          <button type="button" class="btn btn-t btn-s" data-florist>Собрать индивидуально</button>
+        </div>
+      </div>
+      <figcaption class="cv-cap" id="cvCap" aria-live="polite">
+        <span class="cv-no" id="cvNo">Пример работы · №&nbsp;26</span>
+        <b class="cv-t" id="cvTitle">Белое и розовое</b>
+        <span class="cv-pr"><b id="cvPrice">3 500 ₽</b> <span class="approx">ориентир, уточните</span></span>
+        <button type="button" class="cv-want" id="cvWant">Хочу похожий <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </figcaption>
+    </figure>
+
+    <div class="hero-txt">
+      <h1 id="h1">Букет с любовью. <em>На ваш бюджет</em></h1>
+      <p class="lead">Назовите сумму: флорист соберёт похожий и по вашей просьбе пришлёт фото до отправки.<span class="hide-s"> Заказ в мессенджер, без регистрации.</span></p>
+      <div class="budget" role="group" aria-labelledby="budL">
+        <p class="budget-l" id="budL"><span class="num" aria-hidden="true">1</span>Сумма на букет</p>
+        <div class="chips" id="budgetChips">
+<button type="button" class="chip" data-budget="2000" aria-pressed="false">до 2 000 ₽</button><button type="button" class="chip" data-budget="3000" aria-pressed="false">до 3 000 ₽</button><button type="button" class="chip" data-budget="5000" aria-pressed="false">до 5 000 ₽</button><button type="button" class="chip" data-budget="8000" aria-pressed="false">до 8 000 ₽</button>          <label class="chip chip-own"><span class="sr">Своя сумма, рублей</span><input id="ownBudget" type="number" inputmode="numeric" min="0" step="100" placeholder="Своя сумма"><span aria-hidden="true">₽</span></label>
+        </div>
+      </div>
+      <div class="strip" id="strip">
+        <p class="strip-l" id="stripL">Наши работы с ценой · нажмите, чтобы рассмотреть</p>
+        <div class="strip-row">
+<button type="button" class="sthumb" data-cover="23" aria-label="Показать крупно: № 23, Ромашковые хризантемы, 1 450 ₽"><img src="img/b23-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>1 450 ₽</b></button><button type="button" class="sthumb" data-cover="01" aria-label="Показать крупно: № 01, Красные розы в сумке, 1 550 ₽"><img src="img/b01-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>1 550 ₽</b></button><button type="button" class="sthumb" data-cover="02" aria-label="Показать крупно: № 02, Сборный в белой плёнке, 2 500 ₽"><img src="img/b02-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>2 500 ₽</b></button><button type="button" class="sthumb" data-cover="04" aria-label="Показать крупно: № 04, Розовый объёмный букет, 2 700 ₽"><img src="img/b04-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>2 700 ₽</b></button><button type="button" class="sthumb" data-cover="26" aria-label="Показать крупно: № 26, Белое и розовое, 3 500 ₽"><img src="img/b26-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>3 500 ₽</b></button><button type="button" class="sthumb" data-cover="25" aria-label="Показать крупно: № 25, Хризантемы в розовом, 4 000 ₽"><img src="img/b25-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>4 000 ₽</b></button><button type="button" class="sthumb" data-cover="05" aria-label="Показать крупно: № 05, Корзина хризантем, 4 800 ₽"><img src="img/b05-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>4 800 ₽</b></button><button type="button" class="sthumb" data-cover="03" aria-label="Показать крупно: № 03, 25 роз под ленту, 7 500 ₽"><img src="img/b03-400.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><b>7 500 ₽</b></button>        </div>
+      </div>
+      <ul class="trust">
+        <li><a href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/reviews/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>«Хорошее место — 2026»</a></li>
+        <li><a href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/reviews/" target="_blank" rel="noopener"><svg class="ic star" aria-hidden="true"><use href="#i-star"/></svg><b>5,0</b>&nbsp;на Яндекс Картах · 48 оценок</a></li>
+      </ul>
+      <div class="quick" aria-label="Написать или позвонить">
+        <span class="quick-l">Сразу написать:</span>
+<a class="qpill qpill-main" href="https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA" target="_blank" rel="noopener" data-ch="max">MAX</a><a class="qpill" href="https://wa.me/79874059669" target="_blank" rel="noopener" data-ch="whatsapp">WhatsApp</a><a class="qpill" href="https://t.me/Yaratamflowerskzn" target="_blank" rel="noopener" data-ch="telegram">Telegram</a>        <a class="qpill qtel" href="tel:+79874059669" aria-label="Позвонить +7 987 405-96-69"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="hide-s">+7 987 405-96-69</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОДБОР: ПОВОД, СТИЛЬ, ПРИМЕРЫ ============ -->
+<section class="pick" id="examples" data-own="picker" aria-labelledby="resH">
+  <div class="w pick-grid">
+    <div class="picker" role="group" aria-label="Повод и стиль букета">
+      <div class="pk-step">
+        <p class="pk-h"><span class="num">2</span>Повод</p>
+        <div class="chips scroll-s" id="occChips">
+<button type="button" class="chip" data-occ="День рождения" aria-pressed="false">День рождения</button><button type="button" class="chip" data-occ="Маме" aria-pressed="false">Маме</button><button type="button" class="chip" data-occ="Любимой" aria-pressed="false">Любимой</button><button type="button" class="chip" data-occ="Учителю" aria-pressed="false">Учителю</button><button type="button" class="chip" data-occ="18-летие" aria-pressed="false">18-летие</button><button type="button" class="chip" data-occ="Свадьба" aria-pressed="false">Свадьба</button><button type="button" class="chip" data-occ="Без повода" aria-pressed="false">Без повода</button><button type="button" class="chip" data-occ="Другое" aria-pressed="false">Другое</button>        </div>
+      </div>
+      <div class="pk-step">
+        <p class="pk-h"><span class="num">3</span>Стиль <small>по желанию</small></p>
+        <div class="chips scroll-s" id="styleChips">
+<button type="button" class="chip" data-style="tender" aria-pressed="false">Нежный</button><button type="button" class="chip" data-style="bright" aria-pressed="false">Яркий</button><button type="button" class="chip" data-style="light" aria-pressed="false">Белый и светлый</button><button type="button" class="chip" data-style="roses" aria-pressed="false">Розы</button><button type="button" class="chip" data-style="chrys" aria-pressed="false">Хризантемы</button><button type="button" class="chip" data-style="basket" aria-pressed="false">Корзина или коробка</button>        </div>
+      </div>
+      <div class="pk-foot">
+        <button type="button" class="btn btn-t" id="trustFlorist">Доверюсь флористу</button>
+        <a class="pk-skip" href="#order" data-goto-order>Пропустить подбор и сразу написать <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res-head">
+        <h2 id="resH" class="h2" aria-live="polite"><span id="resTitle">Примеры работ с ценой</span> <span class="res-n" id="resCount">8</span></h2>
+        <p class="res-note">Это наши прошлые работы, а не витрина с наличием: флорист соберёт похожий и согласует состав с вами. Цены: <b>ориентир, уточните</b>.</p>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card" id="c23" data-id="23" data-price="1450" data-styles="light chrys">
+          <div class="card-ph">
+            <img src="img/b23-400.webp" srcset="img/b23-400.webp 400w, img/b23-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Ромашковые хризантемы" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;23</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>1 450 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Ромашковые хризантемы</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="23">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c01" data-id="01" data-price="1550" data-styles="bright roses basket">
+          <div class="card-ph">
+            <img src="img/b01-400.webp" srcset="img/b01-400.webp 400w, img/b01-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Красные розы в сумке" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;01</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>1 550 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Красные розы в сумке</h3>
+            <p class="credit">Фото покупателя · отзыв ильнар Х., 2 декабря 2025</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="01">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c02" data-id="02" data-price="2500" data-styles="tender chrys">
+          <div class="card-ph">
+            <img src="img/b02-400.webp" srcset="img/b02-400.webp 400w, img/b02-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Сборный в белой плёнке" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;02</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>2 500 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Сборный в белой плёнке</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="02">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c04" data-id="04" data-price="2700" data-styles="bright">
+          <div class="card-ph">
+            <img src="img/b04-400.webp" srcset="img/b04-400.webp 400w, img/b04-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Розовый объёмный букет" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;04</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>2 700 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Розовый объёмный букет</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="04">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c26" data-id="26" data-price="3500" data-styles="tender chrys">
+          <div class="card-ph">
+            <img src="img/b26-400.webp" srcset="img/b26-400.webp 400w, img/b26-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Белое и розовое" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;26</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>3 500 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Белое и розовое</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="26">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c25" data-id="25" data-price="4000" data-styles="tender chrys">
+          <div class="card-ph">
+            <img src="img/b25-400.webp" srcset="img/b25-400.webp 400w, img/b25-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Хризантемы в розовом" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;25</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>4 000 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Хризантемы в розовом</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="25">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c05" data-id="05" data-price="4800" data-styles="tender chrys basket">
+          <div class="card-ph">
+            <img src="img/b05-400.webp" srcset="img/b05-400.webp 400w, img/b05-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="Корзина хризантем" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;05</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>4 800 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>Корзина хризантем</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="05">Хочу похожий</button>
+          </div>
+        </article>
+        <article class="card" id="c03" data-id="03" data-price="7500" data-styles="light roses">
+          <div class="card-ph">
+            <img src="img/b03-400.webp" srcset="img/b03-400.webp 400w, img/b03-720.webp 720w" sizes="(min-width:1100px) 17vw, (min-width:640px) 31vw, 46vw"
+                 width="720" height="900" alt="25 роз под ленту" loading="lazy" decoding="async">
+            <span class="ph-no">№&nbsp;03</span>
+            <span class="tag-style" hidden>ваш стиль</span>
+            <span class="tag-above" hidden></span>
+          </div>
+          <div class="card-b">
+            <p class="price"><b>7 500 ₽</b> <span class="approx">ориентир, уточните</span></p>
+            <h3>25 роз под ленту</h3>
+            <p class="credit">Фото магазина</p>
+            <button type="button" class="btn btn-o btn-s btn-want" data-want="03">Хочу похожий</button>
+          </div>
+        </article>
+      </div>
+      <div class="tiles">
+        <div class="tile tile-none" id="tileNone" hidden>
+          <svg class="tile-orn" aria-hidden="true"><use href="#tulip"/></svg>
+          <p><b>Фото примеров под эту сумму у нас нет.</b> Флорист подскажет, что можно собрать, индивидуально.</p>
+          <button type="button" class="btn btn-t btn-s" data-florist>Собрать индивидуально</button>
+        </div>
+        <div class="tile tile-bride" id="tileBride" hidden>
+          <svg class="tile-orn" aria-hidden="true"><use href="#tulip"/></svg>
+          <p><b>Букет невесты — 4 500 ₽</b> <span class="approx">ориентир, уточните</span><br>Фото на сайте пока нет, детали обсудите с флористом.</p>
+        </div>
+        <div class="tile tile-more" id="tileMore" hidden>
+          <p id="moreText">Есть работы дороже вашей суммы.</p>
+          <button type="button" class="btn btn-g btn-s" id="showAbove" aria-pressed="false">Показать и дороже</button>
+        </div>
+        <div class="tile tile-florist dark" id="tileFlorist">
+          <svg class="tile-orn" aria-hidden="true"><use href="#tulip"/></svg>
+          <p><b>Не знаете, что выбрать?</b> Флорист соберёт на свой вкус в пределах вашей суммы. В отзывах так получается красивее всего.</p>
+          <button type="button" class="btn btn-c btn-s" data-florist>Доверюсь флористу</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЗАКАЗ ============ -->
+<section class="order dark" id="order" data-own="order" aria-labelledby="orderH">
+  <div class="w order-grid">
+    <div class="order-how">
+      <h2 id="orderH" class="h2">Заказ без корзины</h2>
+      <p class="sub">Ответьте на три вопроса, и сообщение флористу готово. Адрес, получателя и текст открытки обсудим в чате: сайт их не собирает.</p>
+      <ol class="steps">
+<li><span class="num" aria-hidden="true">1</span><b>Пишете в чат или звоните</b><span>Сумма, повод и к какому времени. Адрес и открытку обсудим там же.</span></li><li><span class="num" aria-hidden="true">2</span><b>Флорист предлагает варианты</b><span>Под вашу сумму, без попытки продать подороже.</span></li><li><span class="num" aria-hidden="true">3</span><b>Фото перед отправкой</b><span>Попросите, и увидите свой букет до того, как его повезут.</span></li><li><span class="num" aria-hidden="true">4</span><b>Доставка или самовывоз</b><span>Привезём по Казани или заберёте на Сахарова, 15. Можно попросить фотоотчёт.</span></li>      </ol>
+    </div>
+
+    <form class="order-form" id="orderForm" novalidate>
+      <fieldset>
+        <legend><span class="num">1</span>Что собрать</legend>
+        <div class="sel" id="selBox">
+          <div class="sel-ph" id="selPh" hidden><img id="selImg" alt="" width="72" height="90"></div>
+          <div class="sel-t">
+            <p id="selTitle"><b>На вкус флориста</b></p>
+            <p class="sel-sub" id="selSub">Можно выбрать пример в подборе выше.</p>
+          </div>
+          <button type="button" class="sel-x" id="selClear" hidden>Убрать фото</button>
+        </div>
+        <label class="fld">
+          <span>Бюджет, ₽ <small>(по желанию)</small></span>
+          <input id="fBudget" type="number" inputmode="numeric" min="0" step="100" placeholder="например, 3000">
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num">2</span>Повод</legend>
+        <div class="chips" id="fOcc">
+<button type="button" class="chip chip-s" data-occ="День рождения" aria-pressed="false">День рождения</button><button type="button" class="chip chip-s" data-occ="Маме" aria-pressed="false">Маме</button><button type="button" class="chip chip-s" data-occ="Любимой" aria-pressed="false">Любимой</button><button type="button" class="chip chip-s" data-occ="Учителю" aria-pressed="false">Учителю</button><button type="button" class="chip chip-s" data-occ="18-летие" aria-pressed="false">18-летие</button><button type="button" class="chip chip-s" data-occ="Свадьба" aria-pressed="false">Свадьба</button><button type="button" class="chip chip-s" data-occ="Без повода" aria-pressed="false">Без повода</button><button type="button" class="chip chip-s" data-occ="Другое" aria-pressed="false">Другое</button>        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num">3</span>Когда нужен букет</legend>
+        <div class="chips" id="fWhen">
+          <button type="button" class="chip chip-s" data-when="today" aria-pressed="false">Сегодня</button>
+          <button type="button" class="chip chip-s" data-when="tomorrow" aria-pressed="false">Завтра</button>
+          <button type="button" class="chip chip-s" data-when="date" aria-pressed="false">Другая дата</button>
+        </div>
+        <div class="when-row">
+          <label class="fld" id="dateFld" hidden><span>Дата</span><input id="fDate" type="date"></label>
+          <label class="fld"><span>К какому времени <small>(по желанию)</small></span><input id="fTime" type="time" step="900"></label>
+        </div>
+      </fieldset>
+      <label class="tick"><input type="checkbox" id="fPhoto" checked><span><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Прислать фото букета перед отправкой</span></label>
+      <label class="tick"><input type="checkbox" id="fRemote"><span><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg>Заказываю из другого города</span></label>
+    </form>
+
+    <div class="order-msg" aria-labelledby="msgH">
+      <div class="card-post">
+        <div class="post-top"><svg aria-hidden="true"><use href="#tulip"/></svg><h3 id="msgH">Ваше сообщение флористу</h3></div>
+        <pre class="msg" id="msg" tabindex="0" aria-live="polite"></pre>
+        <p class="msg-hint" id="msgHint" hidden></p>
+        <p class="post-sign"><small>Ответим в чате, ежедневно 9:00–21:00</small>Яратам Flowers <svg aria-hidden="true"><use href="#tulip"/></svg></p>
+      </div>
+      <div class="send">
+        <a class="btn btn-t btn-l send-ch" href="https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA" target="_blank" rel="noopener" data-send="max">
+          <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span>Открыть MAX<small>текст скопируется, вставьте в чат</small></span>
+        </a>
+        <a class="btn btn-o send-ch" href="https://wa.me/79874059669" target="_blank" rel="noopener" data-send="whatsapp">
+          <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span>Открыть WhatsApp<small>текст подставится и скопируется</small></span>
+        </a>
+        <a class="btn btn-o send-ch" href="https://t.me/Yaratamflowerskzn" target="_blank" rel="noopener" data-send="telegram">
+          <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span>Открыть Telegram<small>текст подставится и скопируется</small></span>
+        </a>
+        <button type="button" class="btn btn-g" id="copyMsg"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать текст</span></button>
+        <a class="btn btn-g" href="tel:+79874059669"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Позвонить<span class="hide-s"> +7 987 405-96-69</span></span></a>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="fine">Сайт ничего не отправляет сам и не хранит. Заказ уйдёт, когда вы нажмёте «Отправить» в мессенджере.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПРИМЕРЫ СТИЛЯ ============ -->
+<section class="works" id="works" data-own="styles" aria-labelledby="worksH">
+  <div class="w">
+    <div class="sec-head">
+      <h2 id="worksH" class="h2">Ещё работы наших флористов</h2>
+      <p class="sub">Цены у этих букетов не указаны: спросите стоимость похожего. Часть фото прислали покупатели в отзывах.</p>
+    </div>
+    <div class="grid-works">
+      <article class="wcard big">
+        <div class="card-ph">
+          <img src="img/b20-400.webp" srcset="img/b20-400.webp 400w, img/b20-720.webp 720w" sizes="(min-width:1100px) 32vw, (min-width:640px) 48vw, 94vw" width="720" height="900" alt="Сборный букет с гортензией" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;20</span>
+        </div>
+        <div class="card-b">
+          <h3>Сборный букет с гортензией</h3>
+          <p class="credit">Фото покупателя · отзыв Лейла Ю., 25 ноября 2026</p>
+          <button type="button" class="link-btn" data-ask="20">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b22-400.webp" srcset="img/b22-400.webp 400w, img/b22-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Большой букет с лилиями" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;22</span>
+        </div>
+        <div class="card-b">
+          <h3>Большой букет с лилиями</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="22">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b30-400.webp" srcset="img/b30-400.webp 400w, img/b30-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Шляпная коробка с открыткой" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;30</span>
+        </div>
+        <div class="card-b">
+          <h3>Шляпная коробка с открыткой</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="30">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b28-400.webp" srcset="img/b28-400.webp 400w, img/b28-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Корзина с розами и гортензией" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;28</span>
+        </div>
+        <div class="card-b">
+          <h3>Корзина с розами и гортензией</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="28">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b27-400.webp" srcset="img/b27-400.webp 400w, img/b27-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Красные и белые розы в крафте" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;27</span>
+        </div>
+        <div class="card-b">
+          <h3>Красные и белые розы в крафте</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="27">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b21-400.webp" srcset="img/b21-400.webp 400w, img/b21-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Композиция в корзине" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;21</span>
+        </div>
+        <div class="card-b">
+          <h3>Композиция в корзине</h3>
+          <p class="credit">Фото магазина</p>
+          <button type="button" class="link-btn" data-ask="21">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b15-400.webp" srcset="img/b15-400.webp 400w, img/b15-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Гвоздики с эвкалиптом" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;15</span>
+        </div>
+        <div class="card-b">
+          <h3>Гвоздики с эвкалиптом</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="15">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b17-400.webp" srcset="img/b17-400.webp 400w, img/b17-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Охапка белых хризантем" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;17</span>
+        </div>
+        <div class="card-b">
+          <h3>Охапка белых хризантем</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="17">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard big">
+        <div class="card-ph">
+          <img src="img/b18-400.webp" srcset="img/b18-400.webp 400w, img/b18-720.webp 720w" sizes="(min-width:1100px) 32vw, (min-width:640px) 48vw, 94vw" width="720" height="900" alt="Небольшой букет в сером крафте" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;18</span>
+        </div>
+        <div class="card-b">
+          <h3>Небольшой букет в сером крафте</h3>
+          <p class="credit">Фото магазина</p>
+          <button type="button" class="link-btn" data-ask="18">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b06-400.webp" srcset="img/b06-400.webp 400w, img/b06-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Корзина с лилиями" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;06</span>
+        </div>
+        <div class="card-b">
+          <h3>Корзина с лилиями</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="06">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b16-400.webp" srcset="img/b16-400.webp 400w, img/b16-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Жёлто-фиолетовый букет" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;16</span>
+        </div>
+        <div class="card-b">
+          <h3>Жёлто-фиолетовый букет</h3>
+          <p class="credit">Фото покупателя</p>
+          <button type="button" class="link-btn" data-ask="16">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="card-ph">
+          <img src="img/b24-400.webp" srcset="img/b24-400.webp 400w, img/b24-720.webp 720w" sizes="(min-width:1100px) 16vw, (min-width:640px) 24vw, 46vw" width="720" height="900" alt="Маленькая композиция в коробке" loading="lazy" decoding="async">
+          <span class="ph-no">№&nbsp;24</span>
+        </div>
+        <div class="card-b">
+          <h3>Маленькая композиция в коробке</h3>
+          <p class="credit">Фото магазина</p>
+          <button type="button" class="link-btn" data-ask="24">Узнать цену <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОШТУЧНО ============ -->
+<section class="prices" id="prices" data-own="stems" aria-labelledby="pricesH">
+  <div class="w prices-grid">
+    <div class="pr-head">
+      <h2 id="pricesH" class="h2">Цветы поштучно</h2>
+      <p class="sub">По прайсу в карточке на Яндекс Картах. Цены: <b>ориентир, уточните</b>: итог букета с упаковкой и работой назовёт флорист.</p>
+      <p class="sub">Букет не считается «по стеблям»: в цену входят упаковка и работа флориста.</p>
+    </div>
+    <div class="pr-main">
+      <table class="ptable">
+        <thead><tr><th scope="col">Цветок</th><th scope="col">Цена за штуку</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Роза эквадорская 70 см<small>Explorer (бордовая), Playa Blanca (белая), Candy Light (кремово-персиковая), Pink Floyd (фуксия)</small></th><td><b>250 ₽</b> <span class="approx">ориентир</span></td></tr>
+          <tr><th scope="row">Кустовая роза</th><td><b>350 ₽</b> <span class="approx">ориентир</span></td></tr>
+          <tr><th scope="row">Хризантема кустовая и ромашковая</th><td><b>300 ₽</b> <span class="approx">ориентир</span></td></tr>
+          <tr><th scope="row">Гортензия</th><td><b>650 ₽</b> <span class="approx">ориентир</span></td></tr>
+          <tr><th scope="row">Диантусы (гвоздики)</th><td><b>150 ₽</b> <span class="approx">ориентир</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pr-side">
+      <div class="pcard">
+        <svg class="tile-orn" aria-hidden="true"><use href="#tulip"/></svg>
+        <h3>Букет невесты</h3>
+        <p class="price"><b>4 500 ₽</b> <span class="approx">ориентир, уточните</span></p>
+        <p class="pc-note">Свадебная флористика.</p>
+      </div>
+      <div class="pcard">
+        <svg class="tile-orn" aria-hidden="true"><use href="#tulip"/></svg>
+        <h3>Шар с гелием</h3>
+        <p class="price"><b>150 ₽ / шт</b> <span class="approx">ориентир, уточните</span></p>
+        <p class="pc-note">Классические, фольгированные, с конфетти, сердца, цифры; надувают в магазине.</p>
+      </div>
+      <div class="pcard pcard-cta">
+        <p>Знаете, из чего хотите букет? Напишите цветы и сумму, флорист посчитает.</p>
+        <a class="btn btn-t btn-s" href="#order" data-goto-order data-florist-soft>Написать флористу</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ИЗ ДРУГОГО ГОРОДА ============ -->
+<section class="remote dark" id="remote" data-own="remote" aria-labelledby="remoteH">
+  <div class="w remote-grid">
+    <div>
+      <h2 id="remoteH" class="h2">Дарите в Казань из другого города</h2>
+      <p class="sub">Вы далеко, а поздравить хочется вовремя. Всё решается в переписке: букет, адрес, время, оплата.</p>
+      <ul class="rpoints">
+<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Согласуем букет под вашу сумму в чате</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Пришлём фото букета перед отправкой</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Доставим по Казани, можно попросить фотоотчёт</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Оплата онлайн или переводом: способ уточните в чате</li>      </ul>
+      <button type="button" class="btn btn-c" id="remoteGo">Заказать в Казань из другого города</button>
+    </div>
+    <div class="remote-q">
+      <figure class="q">
+<img src="img/b20-400.webp" width="720" height="900" alt="Букет из отзыва: Лейла Юшкова" loading="lazy" decoding="async">        <blockquote>«Заказывала 2 букета дистанционно с доставкой. Перед отправкой прислали фото — композиция совпала с ожиданиями, а вживую даже нежнее. Получатель был в восторге,вернусь еще 🥰советую 🤗»</blockquote>
+        <figcaption>Лейла Юшкова · 25 ноября 2026 · <a href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></figcaption>
+      </figure>
+      <figure class="q">
+        <blockquote>«Заказывала букет для мамы, находимся в разных городах, быстро все организовали! … Однозначно рекомендую❤️»</blockquote>
+        <figcaption>Эля Зайнуллина · 2 декабря 2026 · <a href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/reviews/" target="_blank" rel="noopener">Яндекс Карты</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section class="reviews" id="reviews" data-own="reviews" aria-labelledby="revH">
+  <div class="w">
+    <div class="rev-top">
+      <div class="rev-score">
+        <div class="award"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>«Хорошее место — 2026»<small>Яндекс Карты</small></span></div>
+        <div class="score"><b>5,0</b><span><span class="stars" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>48 оценок, 45 отзывов<small>Яндекс Карты, на 4 декабря 2026</small></span></div>
+      </div>
+      <div class="rev-h">
+        <h2 id="revH" class="h2">Что отмечают покупатели</h2>
+        <p class="sub">Отзывы с Яндекс Карт дословно, с опечатками авторов. Сокращения отмечены многоточием.</p>
+        <a class="link-arr" href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/reviews/" target="_blank" rel="noopener">Все 45 отзывов на Яндекс Картах <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="aspects" aria-label="Оценки по темам, Яндекс Карты">
+<li><span>Букеты</span><i style="--v:100%"></i><b>100%</b></li><li><span>Время ожидания</span><i style="--v:100%"></i><b>100%</b></li><li><span>Качество товара</span><i style="--v:97%"></i><b>97%</b></li><li><span>Доставка</span><i style="--v:94%"></i><b>94%</b></li><li><span>Персонал</span><i style="--v:89%"></i><b>89%</b></li>        <li class="asp-note">доля положительных упоминаний</li>
+      </ul>
+    </div>
+    <div class="grid-rev" id="revGrid">
+      <figure class="rcard">
+        <p class="theme">Подбор под бюджет</p>
+        <blockquote>«Часто нужно купить хороший букет, но не разориться. Этот магазин — мое спасение! Здесь не пытаются продать самое дорогое, а действительно помогают подобрать вариант в рамках заданной суммы. При этом букеты всегда выглядят дорого и стильно, цветы свежайшие.»</blockquote>
+        <figcaption><span><b>Алина Х.</b>2 декабря 2025 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <p class="theme">Фото перед отправкой</p>
+        <blockquote>«Заказывала 2 букета дистанционно с доставкой. Перед отправкой прислали фото — композиция совпала с ожиданиями, а вживую даже нежнее. Получатель был в восторге,вернусь еще 🥰советую 🤗»</blockquote>
+        <figcaption><img src="img/b20-400.webp" width="720" height="900" alt="Букет из отзыва: Лейла Юшкова" loading="lazy" decoding="async"><span><b>Лейла Юшкова</b>25 ноября 2026 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <p class="theme">Несколько вариантов</p>
+        <blockquote>«…Особенно флористу она не просто взяла заказ, а выслушала все мои сомнения, предложила несколько вариантов под бюджет и объяснила, какие цветы простоят дольше.…»</blockquote>
+        <figcaption><span><b>Станислава</b>7 сентября 2026 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard">
+        <p class="theme">Собрать на свой вкус</p>
+        <blockquote>«Заказал доставку цветов на день рождения маме! Попросил собрать букет на свой вкус, получилось гораздо красивее, чем я мог себе представить!»</blockquote>
+        <figcaption><img src="img/b22-400.webp" width="720" height="900" alt="Букет из отзыва: DrSleep" loading="lazy" decoding="async"><span><b>DrSleep</b>9 февраля 2026 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard more">
+        <p class="theme">Из другого города</p>
+        <blockquote>«Заказывала букет для мамы, находимся в разных городах, быстро все организовали! … Однозначно рекомендую❤️»</blockquote>
+        <figcaption><span><b>Эля Зайнуллина</b>2 декабря 2026 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard more">
+        <p class="theme">Под небольшой бюджет</p>
+        <blockquote>«Быстро собрали композицию Под Мой ограниченный бюджет , я в восторге»</blockquote>
+        <figcaption><span><b>Адель Гатауллина</b>20 ноября 2025 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard more">
+        <p class="theme">Стоят долго</p>
+        <blockquote>«Большое спасибо за шикарный букет, им уже больше 10 дней они до сих пор свежие, красивые, очень стойкие.»</blockquote>
+        <figcaption><span><b>Гульнара Х.</b>7 октября 2025 · Яндекс Карты</span></figcaption>
+      </figure>
+      <figure class="rcard more">
+        <p class="theme">Нашли в MAX</p>
+        <blockquote>«Обращалась в Яратам Flowers впервые, нашла их в МАХ. Канал оформлен понятно, большое разнообразие на любой вкус и бюджет. Заказ оформили быстро, привезли еще быстрее)»</blockquote>
+        <figcaption><span><b>Чулпан Каюмова</b>8 сентября 2026 · Яндекс Карты</span></figcaption>
+      </figure>
+    </div>
+    <button type="button" class="btn btn-g more-btn" id="revMore">Показать ещё отзывы</button>
+  </div>
+</section>
+
+<!-- ============ ВОПРОСЫ И ОТКРЫТКА ============ -->
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="w faq-grid">
+    <div>
+      <h2 id="faqH" class="h2">Частые вопросы</h2>
+      <div class="qa">
+        <details open><summary>Сколько стоит доставка и куда возите?</summary><p>Возим по Казани. Стоимость и время доставки уточните в чате: флорист назовёт их вместе с ценой букета.</p></details>
+        <details><summary>Успеете к нужному времени?</summary><p>Напишите, к какому времени нужен букет: флорист сразу скажет, успеваем ли. Заказать можно и заранее, на другой день.</p></details>
+        <details><summary>Будет точно такой букет, как на фото?</summary><p>Фото на сайте показывают примеры наших работ, а не витрину с наличием. Состав зависит от поставок, поэтому флорист соберёт похожий, согласует его с вами и по просьбе пришлёт фото до отправки.</p></details>
+        <details><summary>Как оплатить?</summary><p>Картой, по СБП, переводом, наличными в магазине или онлайн. Удобный способ уточните в чате.</p></details>
+        <details><summary>Можно забрать самому?</summary><p>Да: Сахарова, 15, 1 этаж, ежедневно с 9:00 до 21:00. Напишите заранее, чтобы букет был готов к вашему приходу.</p></details>
+        <details><summary>Что написать в открытке?</summary><p>Расскажите флористу в чате, и текст подпишут. Несколько фраз для идеи рядом.</p></details>
+        <details><summary>Как продлить жизнь букету?</summary><p>Подрежьте стебли наискосок, поставьте в прохладную воду без листьев в воде и меняйте её каждый день. Держите букет подальше от батареи и фруктов.</p></details>
+      </div>
+    </div>
+    <aside class="phrases" aria-labelledby="phH">
+      <h3 id="phH"><svg aria-hidden="true"><use href="#tulip"/></svg>Слова для открытки</h3>
+      <p class="sub">Нажмите, чтобы скопировать, и отправьте флористу вместе с заказом.</p>
+      <ul>
+        <li><button type="button" class="phrase" data-phrase="Яратам сине" lang="tt"><span>Яратам сине</span><small>Люблю тебя</small></button></li>
+        <li><button type="button" class="phrase" data-phrase="Туган көнең белән!" lang="tt"><span>Туган көнең белән!</span><small>С днём рождения!</small></button></li>
+        <li><button type="button" class="phrase" data-phrase="Просто так. Потому что люблю" ><span>Просто так. Потому что люблю</span></button></li>
+        <li><button type="button" class="phrase" data-phrase="Спасибо, что вы есть" ><span>Спасибо, что вы есть</span></button></li>
+      </ul>
+      <p class="ph-status" id="phStatus" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<section class="contacts" id="contacts" data-own="contacts" aria-labelledby="ctH">
+  <div class="w ct-grid">
+    <div class="ct-card">
+      <h2 id="ctH" class="h2">Магазин на Сахарова</h2>
+      <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Казань, ул. Академика Сахарова, 15</b>1 этаж · Азино-1, Советский район</span></p>
+      <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Ежедневно 9:00–21:00</b>Самовывоз в часы работы</span></p>
+      <div class="ct-phones">
+        <a href="tel:+79874059669"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+7 987 405-96-69</a>
+        <a href="tel:+79172696345"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+7 917 269-63-45</a>
+      </div>
+      <div class="ct-ch">
+<a class="btn btn-t btn-s" href="https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA" target="_blank" rel="noopener" data-ch="max">MAX</a><a class="btn btn-o btn-s" href="https://wa.me/79874059669" target="_blank" rel="noopener" data-ch="whatsapp">WhatsApp</a><a class="btn btn-o btn-s" href="https://t.me/Yaratamflowerskzn" target="_blank" rel="noopener" data-ch="telegram">Telegram</a>      </div>
+      <p class="maps">Маршрут: <a href="https://yandex.ru/maps/org/yaratam_flowers/101393420466/" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/kazan/firm/70000001105464853" target="_blank" rel="noopener">2ГИС</a> · <a href="https://max.ru/channel_Buket_dostavka_kazan" target="_blank" rel="noopener">канал в MAX</a></p>
+    </div>
+    <div class="ct-feat">
+      <div><h3>Сервис</h3><ul><li>Доставка по Казани</li><li>Самовывоз</li><li>Подарочная упаковка</li><li>Свадебная флористика</li><li>Шары с гелием</li></ul></div>
+      <div><h3>На месте</h3><ul><li>Парковка</li><li>Парковка для людей с инвалидностью</li><li>Вход без ступеней для колясок</li><li>Можно с животными</li><li>Wi‑Fi</li></ul></div>
+      <div><h3>Оплата</h3><ul><li>Карта</li><li>СБП и QR-код</li><li>Перевод</li><li>Наличные</li><li>Оплата онлайн</li></ul></div>
+      <p class="src">По карточке магазина на Яндекс Картах.</p>
+    </div>
+    <div class="ct-logo">
+      <img src="img/logo-280.webp" srcset="img/logo-280.webp 280w, img/logo-560.webp 560w" sizes="240px" width="794" height="732" alt="" loading="lazy">
+      <p>«Яратам» по-татарски — «люблю»</p>
+    </div>
+  </div>
+</section>
+
+<section class="owner-list" id="ownerList" hidden aria-labelledby="olH"></section>
+</main>
+
+<footer class="ftr dark">
+  <div class="w ftr-in">
+    <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+    <div class="ftr-brand">
+      <b>Яратам Flowers</b>
+      <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00–21:00</span>
+    </div>
+    <nav aria-label="Разделы внизу"><a href="#pick">Подбор</a><a href="#order">Заказ</a><a href="#works">Работы</a><a href="#prices">Поштучно</a><a href="#remote">Из другого города</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+    <p class="ftr-demo">Демо-версия сайта для согласования с владельцем. Фото, цены и отзывы взяты из открытой карточки магазина на Яндекс Картах (4 декабря 2026); цены — ориентир. Логотип — очищенный растр. Сайт не отправляет и не хранит данные. <a href="?owner=1" id="ownerLink2">Разбор для владельца</a></p>
+  </div>
+</footer>
+
+<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKb1cVD2kJ-vzN5zISi7OmGm99VP8jWBwzh2u8J_b-ghjlBaPA", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "bouquets": [{"id": "23", "title": "Ромашковые хризантемы", "price": 1450, "styles": ["light", "chrys"], "img": "img/b23-720.webp", "credit": "Фото магазина"}, {"id": "01", "title": "Красные розы в сумке", "price": 1550, "styles": ["bright", "roses", "basket"], "img": "img/b01-720.webp", "credit": "Фото покупателя"}, {"id": "02", "title": "Сборный в белой плёнке", "price": 2500, "styles": ["tender", "chrys"], "img": "img/b02-720.webp", "credit": "Фото магазина"}, {"id": "04", "title": "Розовый объёмный букет", "price": 2700, "styles": ["bright"], "img": "img/b04-720.webp", "credit": "Фото магазина"}, {"id": "26", "title": "Белое и розовое", "price": 3500, "styles": ["tender", "chrys"], "img": "img/b26-720.webp", "credit": "Фото магазина"}, {"id": "25", "title": "Хризантемы в розовом", "price": 4000, "styles": ["tender", "chrys"], "img": "img/b25-720.webp", "credit": "Фото магазина"}, {"id": "05", "title": "Корзина хризантем", "price": 4800, "styles": ["tender", "chrys", "basket"], "img": "img/b05-720.webp", "credit": "Фото магазина"}, {"id": "03", "title": "25 роз под ленту", "price": 7500, "styles": ["light", "roses"], "img": "img/b03-720.webp", "credit": "Фото магазина"}], "coverDefault": "26", "styleTitles": {"20": "Сборный букет с гортензией", "22": "Большой букет с лилиями", "30": "Шляпная коробка с открыткой", "28": "Корзина с розами и гортензией", "27": "Красные и белые розы в крафте", "21": "Композиция в корзине", "15": "Гвоздики с эвкалиптом", "17": "Охапка белых хризантем", "18": "Небольшой букет в сером крафте", "06": "Корзина с лилиями", "16": "Жёлто-фиолетовый букет", "24": "Маленькая композиция в коробке"}, "styles": {"tender": "Нежный", "bright": "Яркий", "light": "Белый и светлый", "roses": "Розы", "chrys": "Хризантемы", "basket": "Корзина или коробка"}, "bride": 4500, "owner": {"_note": "Показывается только в режиме разбора (?owner=1 или кнопка в подвале). В покупательском интерфейсе этих текстов нет.", "notes": {"hero": "С телефона за несколько секунд видно: что продаёте, где вы, порядок цен и как написать. Не стена из кнопок, как у Крокус Фло, а один понятный путь.", "picker": "Главная фишка: подбор под сумму, как в отзывах («помогают подобрать вариант в рамках заданной суммы»). Не каталог с остатками — вам не нужно каждый день обновлять сайт. Дороже бюджета букеты не показываются без согласия покупателя.", "order": "Сайт ничего не принимает и не хранит: собирает готовое сообщение и открывает ваш чат. Покупателю не нужно объяснять заново, флорист сразу видит сумму, повод, время и номер фото. Просьба о фото перед отправкой включена — это закрывает претензию «не такой, как на фото».", "styles": "Фото без цены — отдельно, как примеры стиля. Кнопка спрашивает цену похожего, а не обещает точный повтор.", "stems": "Поштучные цены из прайса Яндекса с пометкой «ориентир». Букеты по стеблям не пересчитываются.", "remote": "Отдельный сценарий для тех, кто дарит из другого города: в отзывах таких заказов два, и это заказы без торга по цене.", "reviews": "Только подтверждённое: оценка и награда с датой и ссылкой, отзывы дословно, имена сотрудниц убраны до вашего согласия.", "contacts": "Адрес с ориентиром, часы, оба номера, доступная среда. Карта открывается ссылкой — страница не грузит сторонние сервисы."}, "questions": [{"group": "Цены", "q": "Актуальны ли цены на 8 фото (1 450 – 7 500 ₽) и прайс Яндекса (розы 250 ₽, гортензия 650 ₽ и т. д.)? Что устарело?"}, {"group": "Цены", "q": "Пришлите 15–25 фото букетов в исходном качестве с актуальными ценами."}, {"group": "Доставка", "q": "Цена доставки, зона, сколько минут реально, есть ли бесплатный порог, возите ли раньше 9:00?"}, {"group": "Доставка", "q": "Можно ли писать «доставка от 30 минут» (как в названии канала MAX)? Пока на сайте этого нет."}, {"group": "Доставка", "q": "Фото букета перед отправкой делаете всегда, по просьбе или не всегда получается?"}, {"group": "Контакты", "q": "Куда принимать заказы с сайта: MAX, WhatsApp, Telegram или телефон? Какой мессенджер главный, в каком порядке кнопки?"}, {"group": "Контакты", "q": "Какой номер главный: +7 987 405-96-69 или +7 917 269-63-45?"}, {"group": "Контакты", "q": "Нужны ли на сайте ссылки на Яндекс Цветы и Flowwow?"}, {"group": "Права", "q": "Разрешение на фото покупателей из отзывов (10 фото на сайте) и на ваши фото из карточки Яндекса."}, {"group": "Права", "q": "Можно ли называть сотрудниц по имени (в отзывах — Дамира и Зарина)?"}, {"group": "Юрданные", "q": "ИП или самозанятый, ФИО, ИНН — для подвала и политики конфиденциальности."}, {"group": "Открытка", "q": "Открытка бесплатная? Подписываете ли на татарском?"}, {"group": "Татарские тексты", "q": "Проверьте фразы: «Яратам сине», «Туган көнең белән!» и подпись «„Яратам“ по-татарски — „люблю“». Так вы объясняете название?"}, {"group": "Логотип", "q": "Есть ли логотип в векторе (SVG, PDF, AI)? В демо — очищенный растр с Яндекса."}, {"group": "Название", "q": "«Студия цветов «Яратам»» с номером +7 917 939-04-55 (VK, Instagram flowers_yaratam, ул. Мусина) — это вы? Если нет, это путаница в поиске, сайт закрепит «Яратам Flowers, Сахарова 15»."}, {"group": "Оплата", "q": "Рассрочка из карточки Яндекса — правда есть? Пока на сайте её нет."}]}, "budgets": [2000, 3000, 5000, 8000]}</script>
+<script>
+/* Яратам Flowers — подбор под бюджет и готовое сообщение флористу.
+   Ничего не отправляет, не хранит (нет cookies, localStorage, запросов) и не притворяется, что заявка ушла. */
+(() => {
+  "use strict";
+  const C = JSON.parse(document.getElementById("cfg").textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const Q = new URLSearchParams(location.search);
+  const NONAV = Q.has("nonav");            // для записи видео и скриншотов: ссылки мессенджеров не открываются
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  const nb = " ";
+  const rub = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, nb) + nb + "₽";
+  const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
+  const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const B = Object.fromEntries(C.bouquets.map((b) => [b.id, b]));
+
+  const S = { budget: null, occ: null, style: null, above: false, sel: null, kind: null, when: null, date: "", time: "", photo: true, remote: false, pin: null };
+
+  /* ---------- подбор ---------- */
+  const cards = $$("#cards .card");
+  function renderResults() {
+    const bud = S.budget;
+    let inCount = 0, aboveCount = 0;
+    const rows = cards.map((el) => {
+      const price = +el.dataset.price;
+      const st = el.dataset.styles.split(" ");
+      const inB = bud == null || price <= bud;
+      const match = !!S.style && st.includes(S.style);
+      if (inB) inCount++; else aboveCount++;
+      return { el, price, inB, match };
+    });
+    rows.sort((a, b) => {
+      if (a.inB !== b.inB) return a.inB ? -1 : 1;
+      if (a.match !== b.match) return a.match ? -1 : 1;
+      if (!a.inB) return a.price - b.price;
+      return bud == null ? a.price - b.price : b.price - a.price; // при выбранной сумме — сначала ближе к ней
+    });
+    rows.forEach((r, i) => {
+      r.el.style.order = i;
+      r.el.hidden = !(r.inB || S.above);
+      const ta = $(".tag-above", r.el);
+      ta.hidden = r.inB || !S.above;
+      if (!r.inB) ta.textContent = "дороже на " + rub(r.price - bud);
+      $(".tag-style", r.el).hidden = !r.match;
+      r.el.classList.toggle("sel", S.kind === "priced" && S.sel === r.el.dataset.id);
+      const btn = $("[data-want]", r.el);
+      const on = S.kind === "priced" && S.sel === r.el.dataset.id;
+      btn.textContent = on ? "Выбран ✓" : "Хочу похожий";
+      btn.setAttribute("aria-pressed", on);
+    });
+    renderCover(rows);
+    $("#resTitle").textContent = bud == null ? "Примеры работ с ценой" : "Примеры до " + rub(bud);
+    $("#resCount").textContent = inCount;
+    $("#tileNone").hidden = !(bud != null && inCount === 0);
+    $("#tileBride").hidden = S.occ !== "Свадьба";
+    const more = $("#tileMore");
+    more.hidden = !(bud != null && aboveCount > 0);
+    if (!more.hidden) {
+      $("#moreText").textContent = S.above
+        ? "Работы дороже вашей суммы показаны и отмечены: флорист может собрать похожий дешевле, уточните."
+        : `Ещё ${aboveCount} ${plural(aboveCount, "работа", "работы", "работ")} дороже вашей суммы. Мы их не показываем, пока вы не попросите.`;
+      $("#showAbove").textContent = S.above ? "Скрыть дороже" : "Показать и дороже";
+      $("#showAbove").setAttribute("aria-pressed", S.above);
+    }
+    $("#tileFlorist p").innerHTML = bud == null
+      ? "<b>Не знаете, что выбрать?</b> Флорист соберёт на свой вкус в пределах вашей суммы. В отзывах так получается красивее всего."
+      : `<b>Не знаете, что выбрать?</b> Флорист соберёт на свой вкус в пределах ${rub(bud)}.`;
+  }
+
+  /* ---------- обложка: живая витрина бюджета ----------
+     До выбора суммы — лучшее фото (coverDefault). После — самый близкий к сумме пример не дороже неё
+     (с учётом стиля, в том же порядке, что и сетка). Нет такого — честное состояние, дороже не подставляем. */
+  const cov = { el: $("#cover"), imgs: [$("#cvA"), $("#cvB")], cur: 0, id: C.coverDefault, token: 0 };
+  const thumbs = $$("#strip [data-cover]");
+  function coverTarget(rows) {
+    const inB = rows.filter((r) => r.inB);
+    if (S.pin && inB.some((r) => r.el.dataset.id === S.pin)) return S.pin;
+    if (S.budget == null && !S.style) return C.coverDefault;
+    return inB.length ? inB[0].el.dataset.id : null;
+  }
+  function renderCover(rows) {
+    const id = coverTarget(rows);
+    const inB = rows.filter((r) => r.inB).map((r) => r.el.dataset.id);
+    // лента на ПК: только работы в пределах суммы, в порядке сетки
+    const order = rows.map((r) => r.el.dataset.id);
+    thumbs.forEach((t) => {
+      const k = t.dataset.cover;
+      t.hidden = !inB.includes(k); t.style.order = order.indexOf(k);
+      t.classList.toggle("on", k === id); t.setAttribute("aria-pressed", k === id);
+    });
+    $("#stripL").textContent = S.budget == null ? "Наши работы с ценой · нажмите, чтобы рассмотреть"
+      : inB.length ? `Работы до ${rub(S.budget)} · нажмите, чтобы рассмотреть` : "";
+    $("#strip").hidden = !inB.length;
+    cov.el.classList.toggle("none", !id);
+    $("#cvNone").hidden = !!id;
+    if (!id) {
+      $("#cvNoneT").textContent = `Под ${rub(S.budget)} фото готовых работ нет`;
+      cov.token++;                                   // отменить незавершённую смену фото
+      cov.el.classList.remove("swap");
+      cov.imgs.forEach((i) => i.classList.remove("on"));
+      $("#cvCredit").hidden = true; cov.id = null; return;
+    }
+    $("#cvCredit").hidden = false;
+    if (id === cov.id) return;
+    cov.id = id;
+    const b = B[id], tok = ++cov.token, next = cov.imgs[cov.cur ^ 1], prev = cov.imgs[cov.cur];
+    const caption = () => {
+      $("#cvNo").textContent = "Пример работы · №" + nb + b.id;
+      $("#cvTitle").textContent = b.title;
+      $("#cvPrice").textContent = rub(b.price);
+      $("#cvCredit").textContent = b.credit;
+      cov.el.classList.remove("swap");
+    };
+    const swap = () => {
+      if (tok !== cov.token) return;
+      next.alt = b.title; prev.alt = "";
+      next.classList.add("on"); prev.classList.remove("on");
+      cov.cur ^= 1; caption();
+    };
+    cov.el.classList.add("swap");
+    next.src = b.img;
+    (next.decode ? next.decode() : Promise.resolve()).then(swap, swap);
+  }
+  thumbs.forEach((t) => t.addEventListener("click", () => { S.pin = t.dataset.cover; renderResults(); }));
+  $("#cvWant").addEventListener("click", () => {
+    if (!cov.id) return;
+    S.sel = cov.id; S.kind = "priced"; renderResults(); renderOrder(); goOrder();
+  });
+
+  function setBudget(v, from) {
+    v = v == null || isNaN(v) || v <= 0 ? null : Math.round(v);
+    if (v !== S.budget) { S.above = false; S.pin = null; }   // согласие на «дороже» и ручная обложка — только для текущей суммы
+    S.budget = v;
+    $$("#budgetChips [data-budget]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.budget === v));
+    const own = $("#ownBudget");
+    const isChip = C.budgets.includes(v);
+    if (from !== "own") own.value = v != null && !isChip ? v : "";
+    own.closest(".chip-own").classList.toggle("on", v != null && !isChip);
+    if (from !== "form") $("#fBudget").value = v ?? "";
+    renderResults(); renderOrder();
+  }
+  $$("#budgetChips [data-budget]").forEach((b) => b.addEventListener("click", () => {
+    const v = +b.dataset.budget; setBudget(S.budget === v ? null : v, "chip");
+  }));
+  $("#ownBudget").addEventListener("input", (e) => setBudget(parseInt(e.target.value, 10), "own"));
+  $("#fBudget").addEventListener("input", (e) => setBudget(parseInt(e.target.value, 10), "form"));
+
+  function setOcc(v) {
+    S.occ = S.occ === v ? null : v;
+    $$("[data-occ]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.occ === S.occ));
+    renderResults(); renderOrder();
+  }
+  $$("[data-occ]").forEach((b) => b.addEventListener("click", () => setOcc(b.dataset.occ)));
+
+  $$("[data-style]").forEach((b) => b.addEventListener("click", () => {
+    S.style = S.style === b.dataset.style ? null : b.dataset.style; S.pin = null;
+    $$("[data-style]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.style === S.style));
+    renderResults(); renderOrder();
+  }));
+  $("#showAbove").addEventListener("click", () => { S.above = !S.above; renderResults(); });
+
+  /* ---------- переход к заказу ---------- */
+  function goOrder() {
+    const t = innerWidth < 900 ? $("#orderForm") : $("#order");
+    t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    $("#selBox").setAttribute("tabindex", "-1");
+    setTimeout(() => $("#selBox").focus({ preventScroll: true }), reduce ? 0 : 450);
+  }
+  $$("[data-want]").forEach((b) => b.addEventListener("click", () => {
+    S.sel = b.dataset.want; S.kind = "priced"; renderResults(); renderOrder(); goOrder();
+  }));
+  $$("[data-ask]").forEach((b) => b.addEventListener("click", () => {
+    S.sel = b.dataset.ask; S.kind = "style"; renderResults(); renderOrder(); goOrder();
+  }));
+  $$("[data-florist]").forEach((b) => b.addEventListener("click", () => {
+    S.sel = null; S.kind = "florist"; renderResults(); renderOrder(); goOrder();
+  }));
+  $("#trustFlorist").addEventListener("click", () => { S.sel = null; S.kind = "florist"; renderResults(); renderOrder(); goOrder(); });
+  $("#remoteGo").addEventListener("click", () => { S.remote = true; $("#fRemote").checked = true; renderOrder(); goOrder(); });
+  $("#selClear").addEventListener("click", () => { S.sel = null; S.kind = "florist"; renderResults(); renderOrder(); });
+
+  /* ---------- форма ---------- */
+  $("#orderForm").addEventListener("submit", (e) => e.preventDefault());
+  $$("#fWhen [data-when]").forEach((b) => b.addEventListener("click", () => {
+    S.when = S.when === b.dataset.when ? null : b.dataset.when;
+    $$("#fWhen [data-when]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.when === S.when));
+    $("#dateFld").hidden = S.when !== "date";
+    if (S.when === "date") $("#fDate").focus();
+    renderOrder();
+  }));
+  const today = new Date();
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  $("#fDate").min = iso(today);
+  $("#fDate").addEventListener("input", (e) => { S.date = e.target.value; renderOrder(); });
+  $("#fTime").addEventListener("input", (e) => { S.time = e.target.value; renderOrder(); });
+  $("#fPhoto").addEventListener("change", (e) => { S.photo = e.target.checked; renderOrder(); });
+  $("#fRemote").addEventListener("change", (e) => { S.remote = e.target.checked; renderOrder(); });
+
+  function dayText() {
+    const fmt = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+    if (S.when === "today") return "сегодня, " + fmt(today);
+    if (S.when === "tomorrow") { const d = new Date(today); d.setDate(d.getDate() + 1); return "завтра, " + fmt(d); }
+    if (S.when === "date" && S.date) { const [y, m, d] = S.date.split("-").map(Number); return fmt(new Date(y, m - 1, d)); }
+    return "";
+  }
+
+  function message() {
+    const L = ["Здравствуйте! Пишу с сайта."];
+    if (S.kind === "priced" && B[S.sel]) {
+      const b = B[S.sel];
+      L.push(`Хочу букет, похожий на фото № ${b.id} «${b.title}» (на сайте ориентир ${rub(b.price)}).`);
+    } else if (S.kind === "style" && C.styleTitles[S.sel]) {
+      L.push(`Сколько будет стоить букет, похожий на фото № ${S.sel} «${C.styleTitles[S.sel]}»?`);
+    } else {
+      L.push("Соберите, пожалуйста, букет на ваш вкус.");
+    }
+    if (S.budget) L.push(`Бюджет: до ${rub(S.budget)}.`);
+    if (S.occ) L.push(S.occ === "Другое" ? "Повод расскажу в чате." : `Повод: ${S.occ.toLowerCase()}.`);
+    if (S.style) L.push(`Стиль: ${C.styles[S.style].toLowerCase()}.`);
+    const day = dayText();
+    if (day || S.time) L.push(`Когда: ${day || "дату напишу"}${S.time ? ", к " + S.time : ""}.`);
+    if (S.remote) L.push("Я в другом городе — нужна доставка по Казани. Подскажите, как удобнее оплатить.");
+    if (S.photo) L.push("Пришлите, пожалуйста, фото букета перед отправкой.");
+    L.push("Адрес, получателя и открытку напишу здесь в чате.");
+    return L.join("\n");
+  }
+
+  function renderOrder() {
+    const box = $("#selBox"), ph = $("#selPh"), img = $("#selImg");
+    let title = "<b>На вкус флориста</b>", sub = "Можно выбрать пример в подборе выше.", src = "";
+    if (S.kind === "priced" && B[S.sel]) {
+      const b = B[S.sel];
+      title = `<b>Похожий на № ${b.id}</b> · ${b.title}`;
+      sub = `<span class="pr">${rub(b.price)}</span> — ориентир, уточните. Точный состав согласует флорист.`;
+      src = $(`.card[data-id="${b.id}"] img`).getAttribute("src");
+    } else if (S.kind === "style" && C.styleTitles[S.sel]) {
+      title = `<b>Похожий на № ${S.sel}</b> · ${C.styleTitles[S.sel]}`;
+      sub = "Цену назовёт флорист.";
+      src = $(`[data-ask="${S.sel}"]`).closest(".wcard").querySelector("img").getAttribute("src");
+    } else if (S.budget) {
+      sub = `Соберут в пределах ${rub(S.budget)}.`;
+    }
+    $("#selTitle").innerHTML = title; $("#selSub").innerHTML = sub;
+    ph.hidden = !src; if (src) img.src = src;
+    box.classList.toggle("has", !!src);
+    $("#selClear").hidden = !src;
+
+    const msg = message();
+    $("#msg").textContent = msg;
+    const hint = $("#msgHint");
+    hint.hidden = !!(S.when && (S.when !== "date" || S.date));
+    hint.textContent = "Подсказка: укажите, когда нужен букет, и флорист сразу ответит, успеваем ли.";
+    $$("[data-send]").forEach((a) => {
+      const ch = C.channels[a.dataset.send];
+      a.href = ch.prefill === "text" ? ch.url + "?text=" + encodeURIComponent(msg) : ch.url;
+    });
+  }
+
+  /* ---------- копирование и мессенджеры ---------- */
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* запасной путь ниже */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  const status = (t) => { $("#status").textContent = t; };
+
+  $$("[data-send]").forEach((a) => a.addEventListener("click", (e) => {
+    if (NONAV) e.preventDefault();
+    const ch = C.channels[a.dataset.send];
+    const msg = message();
+    copy(msg).then((ok) => {
+      if (ch.prefill === "text") {
+        status(`Открываем ${ch.label} с готовым текстом. Заказ уйдёт, когда вы нажмёте «Отправить» в чате.` +
+          (ok ? " Текст ещё и скопирован — если не подставился, вставьте его." : ""));
+      } else {
+        status(ok
+          ? `Текст скопирован. В открывшемся чате ${ch.label} вставьте его и нажмите «Отправить» — до этого заказ не отправлен.`
+          : `Не удалось скопировать автоматически. Выделите текст сообщения, скопируйте и вставьте в чат ${ch.label}.`);
+      }
+    });
+  }));
+  $("#copyMsg").addEventListener("click", () => copy(message()).then((ok) => status(ok
+    ? "Текст скопирован. Вставьте его в чат магазина в любом мессенджере и нажмите «Отправить»."
+    : "Не удалось скопировать автоматически. Выделите текст сообщения и скопируйте вручную.")));
+  // кнопки мессенджеров в шапке и контактах — просто ссылки на чат; в режиме записи не открываются
+  if (NONAV) $$("[data-ch]").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+
+  $$(".phrase").forEach((b) => b.addEventListener("click", () => copy(b.dataset.phrase).then((ok) => {
+    $("#phStatus").textContent = ok ? `Скопировано: «${b.dataset.phrase}»` : "Не удалось скопировать. Выделите фразу вручную.";
+  })));
+
+  /* ---------- отзывы на телефоне ---------- */
+  $("#revMore").addEventListener("click", (e) => {
+    const g = $("#revGrid"); g.classList.toggle("all");
+    e.currentTarget.textContent = g.classList.contains("all") ? "Свернуть отзывы" : "Показать ещё отзывы";
+  });
+
+  /* ---------- режим владельца ---------- */
+  if (Q.has("owner")) {
+    document.documentElement.classList.add("owner");
+    const N = C.owner.notes;
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    $$("[data-own]").forEach((sec) => {
+      const k = sec.dataset.own;
+      const txt = [N[k]];
+      if (!txt[0]) return;
+      const n = document.createElement("aside");
+      n.className = "own-note";
+      n.innerHTML = "<b>Для владельца · зачем это</b>" + txt.map((t) => `<span style="display:block">${esc(t)}</span>`).join("");
+      const host = $(":scope > .w", sec) || sec;
+      host.prepend(n);
+    });
+    const groups = {};
+    C.owner.questions.forEach((q) => (groups[q.group] = groups[q.group] || []).push(q.q));
+    const ol = $("#ownerList");
+    ol.innerHTML = `<div class="w"><h2 class="h2" id="olH">Что согласовать перед запуском</h2>
+      <p class="sub">Эти вопросы видны только в режиме разбора. Покупатель их не видит. Пока ответов нет, на сайте стоят только подтверждённые данные: цены с пометкой «ориентир», без стоимости доставки и без обещаний по времени.</p>
+      <div class="ol-grid">${Object.entries(groups).map(([g, qs]) => `<div class="ol-card"><h3>${esc(g)}</h3><ul>${qs.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
+    ol.hidden = false;
+    const back = location.pathname + (NONAV ? "?nonav=1" : "");
+    $("#demoBar span").innerHTML = "<b>Режим разбора для владельца</b> · комментарии и вопросы видны только здесь";
+    ["#ownerLink", "#ownerLink2"].forEach((s) => { $(s).textContent = "Обычный вид"; $(s).href = back; });
+  } else if (NONAV) {
+    ["#ownerLink", "#ownerLink2"].forEach((s) => { $(s).href = "?owner=1&nonav=1"; });
+  }
+
+  renderResults(); renderOrder();
+})();
+
+</script>
+</body>
+</html>
