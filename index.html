@@ -592,6 +592,22 @@ html:not(.js) .card-buy{display:none}
   /* главное ≈ 1,22:1 на всю высоту, справа два 3:4: колонки 3,3 : 1 при общей пропорции 1,6 */
   .hero-wide .hero-mos{grid-template-columns:3.3fr 1fr;aspect-ratio:1.6;width:min(100%,calc((100svh - 190px) * 1.6))}
 }
+/* подписи «№ · цена» на фото обложки помещаются всегда: ширина ячейки — контейнер; в узкой (доп. фото при 1280–1460 px и в низких окнах)
+   подпись в две строки — номер и цена, без точки; кадр не обрезается и не растягивается */
+.hp{container-type:inline-size}
+@container (max-width:199px){
+  .hp-cap{left:8px;bottom:8px;padding:5px 9px 4px;border-radius:12px;font-size:13px;line-height:1.25;white-space:normal}
+  .hp-cap .hc-d{display:none}
+  .hp-cap .hc-n,.hp-cap .hc-p{display:block;white-space:nowrap}
+}
+/* низкое окно (масштаб 125–150 %, мало высоты): текст обложки выше экрана — фото прижато к верху, а не по центру текста, и целиком на экране */
+@media (min-width:1100px) and (max-height:760px){
+  .hero-ph{align-self:start}
+}
+/* 1024–1099 (планшетная сетка): ширина широкого фото не больше, чем помещается по высоте под заголовком */
+@media (min-width:640px) and (max-width:1099px){
+  .hero-wide .hero-ph{justify-self:end;width:min(100%,calc((100svh - 290px) * var(--har)))}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 input::placeholder{color:var(--mute);opacity:1}
 blockquote,figcaption,li{text-wrap:pretty}
@@ -672,18 +688,18 @@ h3{text-wrap:balance}
       <figure class="hp hp-main">
 <a class="hero-ph-a" href="#n155" data-open="155" aria-label="№ 155 · 15 000 ₽ — Большая корзина: гортензия, кустовые розы и эустома. Подробнее">          <img src="img/hero-720.webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1746.webp 1746w" sizes="(min-width:1600px) 700px, (min-width:1280px) 36vw, (min-width:1100px) 34vw, (min-width:640px) 52vw, calc(100vw - 32px)" width="1746" height="1434"
                alt="Большая корзина белой гортензии, розовых кустовых роз и эустомы с лентами из органзы" fetchpriority="high" decoding="async">
-<span class="hp-cap">№&nbsp;155 · 15 000 ₽</span>
+<span class="hp-cap"><span class="hc-n">№&nbsp;155</span><span class="hc-d"> · </span><span class="hc-p">15 000 ₽</span></span>
         </a>      </figure>
       <figure class="hp hp-x">
         <a class="hp-a" href="#n120" data-open="120" aria-label="№ 120 · 29 900 ₽ — 101 малиновая роза. Подробнее">
           <picture><source media="(min-width:1280px)" srcset="img/hx120-240.webp 240w, img/hx120-360.webp 360w, img/hx120-540.webp 540w" sizes="(min-width:1600px) 260px, 14vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1060" height="1413" alt="Большой букет из 101 малиновой розы на фоне зелени" fetchpriority="low" decoding="async"></picture>
-          <span class="hp-cap">№&nbsp;120 · 29 900 ₽</span>
+          <span class="hp-cap"><span class="hc-n">№&nbsp;120</span><span class="hc-d"> · </span><span class="hc-p">29 900 ₽</span></span>
         </a>
       </figure>
       <figure class="hp hp-x">
         <a class="hp-a" href="#n138" data-open="138" aria-label="№ 138 · 7 900 ₽ — Красные цветы в шляпной коробке. Подробнее">
           <picture><source media="(min-width:1280px)" srcset="img/c138-240.webp 240w, img/c138-360.webp 360w, img/c138-540.webp 540w" sizes="(min-width:1600px) 260px, 14vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="982" height="1308" alt="Красные розы в красной шляпной коробке на подставке" fetchpriority="low" decoding="async"></picture>
-          <span class="hp-cap">№&nbsp;138 · 7 900 ₽</span>
+          <span class="hp-cap"><span class="hc-n">№&nbsp;138</span><span class="hc-d"> · </span><span class="hc-p">7 900 ₽</span></span>
         </a>
       </figure>
     </div>
