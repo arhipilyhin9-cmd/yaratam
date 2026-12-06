@@ -155,7 +155,7 @@ p{text-wrap:pretty}
 .bud:active{transform:scale(.98)}
 .bud-t{font:600 15px/1.2 var(--fb);white-space:nowrap}
 .bud-n,.typ-n{font:500 12.5px/1 var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
-.bud-n{min-width:24px;text-align:right}
+.bud-n{text-align:right}
 .bud[aria-pressed="true"],.typ[aria-pressed="true"]{background:var(--gd);border-color:var(--gd);color:var(--cream)}
 .bud[aria-pressed="true"] .bud-n,.typ[aria-pressed="true"] .typ-n{color:var(--on-g2)}
 .types{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 4px;scroll-padding:0 var(--pad)}
@@ -378,7 +378,9 @@ html:not(.js) .card-buy{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
   .grid-rev{columns:2}
   .hide-s,.hdr-where .hide-s{display:inline}
-  .budgets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .f-budget{container:fbud/inline-size}
+  .budgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  @container fbud (min-width:744px){.budgets{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .bud{min-height:50px;border-radius:12px;padding:6px 12px 6px 14px}
   .hero-in{grid-template-columns:minmax(0,1fr) 40%;column-gap:28px}
   .hero-txt{justify-content:center;gap:14px}
