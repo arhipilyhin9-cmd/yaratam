@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#FBF3DE">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" imagesrcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1746.webp 1746w" imagesizes="(min-width:1600px) 700px, (min-width:1280px) 36vw, (min-width:1100px) 34vw, (min-width:640px) 52vw, calc(100vw - 32px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1746.webp 1746w" imagesizes="(min-width:1600px) 680px, (min-width:1280px) 38vw, (min-width:1100px) 480px, (min-width:640px) 52vw, calc(100vw - 32px)" fetchpriority="high">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -85,7 +85,8 @@ p{text-wrap:pretty}
 .hdr-tel{margin-left:auto;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);text-decoration:none}
 .hdr-tel span{display:none}
 .hero{background:var(--milk);padding:12px 0 13px}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 58%;grid-template-areas:"h1 h1" "txt ph" "bud bud";gap:12px 14px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 58%;grid-template-areas:"h1 h1" "txt ph" "bud bud" "terms terms";gap:12px 14px}
+.hero-side{display:contents}
 .hero-in>*{min-width:0}
 .hero h1{grid-area:h1;color:var(--gd)}
 .h1-b{display:block;font:400 37px/1.04 var(--fd);letter-spacing:-.015em}
@@ -118,7 +119,8 @@ p{text-wrap:pretty}
 .hb-n{font:500 12.5px/1.2 var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
 .hb[aria-pressed="true"]{background:var(--gd);border-color:var(--gd);color:var(--cream)}
 .hb[aria-pressed="true"] .hb-n{color:var(--on-g2)}
-.hero-terms{display:grid;gap:2px;margin-top:8px;font:500 13px/1.25 var(--fb);color:var(--ink)}
+.hero-terms{grid-area:terms;display:grid;gap:2px;font:500 13px/1.25 var(--fb);color:var(--ink)}
+.hero-terms .tv{font-weight:700;color:var(--gd)}
 .hero-terms li{display:flex;align-items:flex-start;gap:6px}
 .hero-terms .ic{flex:none;width:14px;height:14px;margin-top:2px;color:var(--g)}
 .occ{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 11px}
@@ -362,6 +364,15 @@ html:not(.js) .card-buy{display:none}
 .ftr nav a:hover{text-decoration:underline}
 .ftr-demo{font-size:13px;max-width:62ch}
 .ftr-demo a{color:var(--cream);font-weight:600}
+@media (max-width:374.98px){
+  .hbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hb{padding:6px 10px}
+  .hb-t{font-size:clamp(14px,4.4vw,16px)}
+}
+@media (min-width:640px) and (max-width:899.98px){
+  .hb{padding:6px 10px}
+  .hb-t{font-size:clamp(14px,2.2vw,16px)}
+}
 @media (min-width:420px){.cat-head h2{font-size:30px}.h1-b{font-size:40px}}
 @media (min-width:640px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
@@ -424,7 +435,8 @@ html:not(.js) .card-buy{display:none}
   .hero-lead{font-size:clamp(18px,1.3vw,22px);line-height:1.45;max-width:36ch}
   .hero-facts{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
   .hero-facts .ic{width:17px;height:17px}
-  .hero-ph{margin:0;align-self:center;justify-self:end;aspect-ratio:4/5;width:min(100%,calc((100svh - 200px) * .8))}
+  .hero-side{grid-area:ph;display:flex;flex-direction:column;gap:16px;align-self:center;justify-self:end;min-width:0}
+  .hero-ph{margin:0;align-self:flex-end;aspect-ratio:4/5;width:min(100%,calc((100svh - 200px) * .8))}
   .hp{position:relative;min-width:0;min-height:0;height:100%}
   .hp>a,.hp>div.hero-ph-a{position:relative;display:block;height:100%;border-radius:16px;overflow:hidden;background:var(--sand)}
   .hero-ph .hp img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .6s var(--ease)}
@@ -437,8 +449,10 @@ html:not(.js) .card-buy{display:none}
   .hb{min-height:78px;padding:12px 20px;border-radius:14px;gap:4px}
   .hb-t{font-size:21px}
   .hb-n{font-size:14px}
-  .hero-terms{margin-top:14px;font-size:15px}
-  .hero-terms .ic{width:16px;height:16px}
+  .hero-terms{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:11px 20px;border-radius:14px;background:var(--cream);border:1px solid var(--line);font:500 16px/1.35 var(--fb);color:var(--ink)}
+  .hero-terms li{align-items:center;gap:9px}
+  .hero-terms .ic{width:18px;height:18px;margin-top:0}
+  .hero-terms .tv{font-size:19px;letter-spacing:-.005em}
   .occ{padding:22px 0}
   .occ-in{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 32px}
   .occ-h{font-size:28px}
@@ -491,7 +505,7 @@ html:not(.js) .card-buy{display:none}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 20px}
 }
 .hero:has(.hero-wide){padding-bottom:8px}
-.hero-in.hero-wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"h1" "ph" "bud" "txt";row-gap:8px}
+.hero-in.hero-wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"h1" "ph" "bud" "terms" "txt";row-gap:8px}
 .hero-wide .hero-ph{margin-right:0}
 .hero-wide .hero-ph-a{border-radius:14px}
 .hero-wide .hero-ph img{aspect-ratio:1.6;object-position:50% 30%}
@@ -501,7 +515,7 @@ html:not(.js) .card-buy{display:none}
 .hero-wide .hero-rule{display:none}
 .hero-wide .hero-facts{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:0}
 @media (min-width:640px){
-  .hero-in.hero-wide{grid-template-columns:minmax(0,1fr) 52%;grid-template-areas:"h1 h1" "txt ph" "bud bud"}
+  .hero-in.hero-wide{grid-template-columns:minmax(0,1fr) 52%;grid-template-areas:"h1 h1" "txt ph" "bud bud" "terms terms"}
   .hero-wide .hero-ph img{aspect-ratio:var(--har);object-position:50% 50%}
   .hero:has(.hero-wide){padding-bottom:13px}
   .hero-in.hero-wide{row-gap:12px}
@@ -511,21 +525,35 @@ html:not(.js) .card-buy{display:none}
 }
 @media (min-width:1100px){
   .hero:has(.hero-wide){padding-bottom:30px}
-  .hero-in.hero-wide{grid-template-columns:minmax(clamp(620px,43vw,660px),max-content) minmax(0,1fr);grid-template-areas:". ph" "h1 ph" "txt ph" "bud ph" ". ph";row-gap:0}
+  .hero-in.hero-wide{grid-template-columns:minmax(clamp(520px,40vw,760px),max-content) minmax(0,1fr);grid-template-areas:"h1 ph" "txt ph" "bud ph";grid-template-rows:auto auto 1fr;row-gap:0}
+  .hero-wide .hero-side{align-self:start;width:min(100%,calc((100svh - 150px) * var(--har)))}
+  .hero-wide .hero-bud{align-self:end}
   .hero-wide .hero-txt{justify-content:flex-start;gap:18px;margin-top:18px}
   .hero-wide .hero-facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:2px}
   .hero-wide .h1-b{font-size:clamp(56px,5vw,88px)}
-  .hero-wide .hero-ph{aspect-ratio:var(--har);width:min(100%,calc((100svh - 200px) * var(--har)))}
+  .hero-wide .hero-ph{aspect-ratio:var(--har);width:100%}
   .hero-wide .hero-ph .hp img{aspect-ratio:auto}
   .hero-wide .hp>div.hero-ph-a{border-radius:16px}
 }
 @media (min-width:1280px){
-  .hero-wide .hero-mos{grid-template-columns:3.3fr 1fr;aspect-ratio:1.6;width:min(100%,calc((100svh - 190px) * 1.6))}
+  .hero-wide .hero-mos{grid-template-columns:3.3fr 1fr;aspect-ratio:1.6;width:100%}
+  .hero-wide .hero-side{width:min(100%,calc((100svh - 150px) * 1.6))}
+}
+@media (min-width:1100px) and (max-width:1279.98px){
+  .hero-in.hero-wide{grid-template-columns:minmax(520px,1fr) minmax(0,480px)}
+  .hero-wide .hero-terms{padding:10px 16px;column-gap:20px;font-size:15px}
+  .hero-wide .hero-terms .tv{font-size:17px}
+}
+@media (min-width:1600px){
+  .hero-wide .hero-bud{margin-top:40px}
+  .hero-wide .hb{min-height:88px;padding:14px 22px}
+  .hero-wide .hb-t{font-size:23px}
+  .hero-wide .hb-n{font-size:15px}
 }
 @media (min-width:1100px) and (max-height:760px){
-  .hero-ph{align-self:start}
+  .hero-side{align-self:start}
 }
-@media (min-width:640px) and (max-width:1099px){
+@media (min-width:640px) and (max-width:1099.98px){
   .hero-wide .hero-ph{justify-self:end;width:min(100%,calc((100svh - 290px) * var(--har)))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -602,9 +630,10 @@ h3{text-wrap:balance}
         <li><a href="#reviews"><svg class="ic hf-star" aria-hidden="true"><use href="#i-star"/></svg><span><b>5,0</b> на Яндекс Картах<span class="hf-x"> · 48 оценок</span></span></a></li>
       </ul>
 <p class="hero-cap">На фото — <a href="#n155" data-open="155">№&nbsp;155, 15 000 ₽</a></p>    </div>
+    <div class="hero-side">
     <div class="hero-ph hero-mos" style="--har:1746/1434">
       <figure class="hp hp-main">
-<a class="hero-ph-a" href="#n155" data-open="155" aria-label="№ 155 · 15 000 ₽ — Большая корзина: гортензия, кустовые розы и эустома. Подробнее">          <img src="img/hero-720.webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1746.webp 1746w" sizes="(min-width:1600px) 700px, (min-width:1280px) 36vw, (min-width:1100px) 34vw, (min-width:640px) 52vw, calc(100vw - 32px)" width="1746" height="1434"
+<a class="hero-ph-a" href="#n155" data-open="155" aria-label="№ 155 · 15 000 ₽ — Большая корзина: гортензия, кустовые розы и эустома. Подробнее">          <img src="img/hero-720.webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1746.webp 1746w" sizes="(min-width:1600px) 680px, (min-width:1280px) 38vw, (min-width:1100px) 480px, (min-width:640px) 52vw, calc(100vw - 32px)" width="1746" height="1434"
                alt="Большая корзина белой гортензии, розовых кустовых роз и эустомы с лентами из органзы" fetchpriority="high" decoding="async">
 </a>      </figure>
       <figure class="hp hp-x">
@@ -617,6 +646,9 @@ h3{text-wrap:balance}
           <picture><source media="(min-width:1280px)" srcset="img/c138-240.webp 240w, img/c138-360.webp 360w, img/c138-540.webp 540w" sizes="(min-width:1600px) 260px, 14vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="982" height="1308" alt="Красные розы в красной шляпной коробке на подставке" fetchpriority="low" decoding="async"></picture>
         </a>
       </figure>
+    </div>
+    <ul class="hero-terms">
+<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Скидка <b class="tv">5%</b> на первый заказ</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доставка по Казани — 389 ₽, от <b class="tv">6 000 ₽</b> бесплатно</span></li>    </ul>
     </div>
     <div class="hero-bud" role="group" aria-labelledby="hbL">
       <p class="hb-l" id="hbL">Выберите бюджет</p>
@@ -634,8 +666,6 @@ h3{text-wrap:balance}
           <span class="hb-t">от 10 000 ₽</span><span class="hb-n">13 букетов</span>
         </button>
       </div>
-      <ul class="hero-terms">
-<li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Скидка 5% на первый заказ</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Доставка по Казани — 389 ₽, от 6 000 ₽ бесплатно</li>      </ul>
     </div>
   </div>
 </section>
