@@ -1,3 +1,2 @@
-# Демо: закрыто от индексации. Публиковать только по закрытой ссылке (права на фото не подтверждены).
 Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 Options -Indexes
