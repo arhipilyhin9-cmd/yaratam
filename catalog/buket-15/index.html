@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wTDrXQOyxcy2SuwDeBJ+iewUvDfSUE1/oMoqZBbMeX4=' 'sha256-eKWolACTt2ExmEfSZJC3iF0werUtlTDDu3ACcdD+Xd0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QrlYSAZO22arn+/uVfB82TMexYYB5EeaHDlQZwapJns=' 'sha256-79qSLL+92GoRMsooh4Wd1fosqvjObApeI1nnlTc76zk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Демо · Белые хризантемы с бантиками - 2 950 ₽, букет № 15 | Яратам Flowers, Казань</title>
-<meta name="description" content="Букет № 15 &#34;Белые хризантемы с бантиками&#34; за 2 950 ₽. Фото, заказ в MAX, WhatsApp или Telegram. Доставка по Казани 389 ₽, от 6 000 ₽ бесплатно. Цветочный магазин Яратам Flowers на Сахарова, 15.">
+<title>Демо · Белые хризантемы с бантиками - 2 950 ₽, букет № 15 | Яратам Flowers, Казань</title>
+<meta name="description" content="Букет № 15 &#34;Белые хризантемы с бантиками&#34; за 2 950 ₽. Фото, заказ в MAX, WhatsApp или Telegram. Доставка по Казани 389 ₽, от 6 000 ₽ бесплатно. Цветочный магазин Яратам Flowers на Сахарова, 15.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#FBF3DE">
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -405,9 +405,9 @@ html:not(.js) .card-buy{display:none}
   .ct-grid{grid-template-columns:1.2fr 1.4fr}
   .ct-logo{grid-column:1/-1}
   .faq-grid{grid-template-columns:1.6fr 1fr;align-items:start;gap:40px}
-  .remote-grid{grid-template-columns:1fr 1.2fr;align-items:end;gap:48px}
-  .remote-grid>div:first-child{padding-bottom:72px}
-  .remote-q{margin:0;padding:44px 0 72px 44px;align-self:stretch;align-content:end}
+  .remote{padding-bottom:64px}
+  .remote-grid{grid-template-columns:1fr 1.2fr;align-items:center;gap:48px}   
+  .remote-q{margin:0;padding:40px 0 40px 44px;align-self:center;align-content:start}
   .remote-q .q{border-top:0;padding-top:0}
   .q:has(img){grid-template-columns:120px minmax(0,1fr)}
   .q img{width:120px;height:150px}
@@ -486,9 +486,9 @@ html:not(.js) .card-buy{display:none}
   .how-in{display:grid;grid-template-columns:minmax(240px,.6fr) 2fr;gap:40px;align-items:start}
   .steps{grid-template-columns:repeat(4,1fr);margin-top:8px}
   .reviews,.faq,.contacts{padding:72px 0 80px}
-  .remote{padding:72px 0 0}
+  .remote{padding:72px 0}
   .remote-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px}
-  .remote-q{margin-top:64px}
+  .remote-q{margin-top:0}
   .rev-top{grid-template-columns:auto minmax(0,1fr) minmax(320px,.8fr);gap:24px 56px}
   .rev-score{grid-column:auto;flex-direction:column;align-items:flex-start}
   .grid-rev{columns:4;column-gap:40px}
@@ -739,6 +739,21 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   .prod-h{font-size:40px}
   .prod-angles{grid-template-columns:repeat(3,minmax(0,180px))}
 }
+@media (max-width:639.98px){
+  .hbs{display:flex;flex-wrap:wrap}                                  
+  .hb{flex:1 1 calc(50% - 4px)}
+  .feat-go{display:flex;flex-wrap:wrap}                              
+  .feat-go .go{flex:1 1 calc(50% - 5px)}
+  .feat-go .go-all{flex-basis:100%}
+  .feat-go .go:not(.go-all){grid-template-columns:44px auto}
+  .rev-top{grid-template-columns:minmax(0,1fr)}                      
+}
+@media (max-width:419.98px){.feat-go .go:not(.go-all){grid-template-columns:auto}}
+@media (max-width:639.98px){.fs-big .grid{grid-template-columns:minmax(0,1fr)}}   
+.hdr-where span{white-space:normal}                                  
+.card-l{flex-wrap:wrap}                                              
+.maps a{white-space:nowrap}                                          
+body{overflow-wrap:break-word}                                       
 
 </style>
 </head>
@@ -781,6 +796,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   </div>
 </div>
 
+
 <header class="hdr" id="top">
   <div class="w hdr-in">
     <a class="logo" href="../../" aria-label="Яратам Flowers, на главную">
@@ -789,7 +805,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     </a>
     <div class="hdr-where">
       <span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Сахарова, 15<span class="hide-s">, Казань</span></span>
-      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00–21:00<span class="hide-s">&nbsp;без выходных</span></span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00-21:00<span class="hide-s">&nbsp;без выходных</span></span>
     </div>
     <nav class="hdr-nav" aria-label="Разделы">
 <a href="../../catalog/" aria-current="true">Каталог</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>    </nav>
@@ -797,9 +813,9 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     <details class="mnav" id="mnav">
       <summary aria-label="Меню разделов"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Меню</span></summary>
       <nav class="mnav-p" aria-label="Разделы">
-        <a class="mnav-cat" href="../../catalog/" aria-current="true">Каталог<small>134 букета</small></a>
+        <a class="mnav-cat" href="../../catalog/" aria-current="true">Каталог<small>133 букета</small></a>
         <ul class="mnav-sub">
-<li><a href="../../catalog/rozy/">Розы<small>41</small></a></li><li><a href="../../catalog/101-roza/">101 и 51 роза<small>6</small></a></li><li><a href="../../catalog/hrizantemy/">Хризантемы<small>32</small></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины<small>53</small></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽<small>40</small></a></li>        </ul>
+<li><a href="../../catalog/rozy/">Розы<small>40</small></a></li><li><a href="../../catalog/101-roza/">101 роза<small>3</small></a></li><li><a href="../../catalog/hrizantemy/">Хризантемы<small>32</small></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины<small>53</small></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽<small>40</small></a></li>        </ul>
 <a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>      </nav>
     </details>
   </div>
@@ -834,7 +850,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
 
     <div class="prod-info">
       <p class="prod-lead">Букет № 15 из каталога магазина Яратам Flowers на Сахарова, 15 в Казани.</p>
-<p class="d-cap">Подпись на фото в канале: «Трендовый букет с бантиками»</p>
+<p class="d-cap">Подпись на фото в канале: &#34;Трендовый букет с бантиками&#34;</p>
       <div class="prod-act">
         <a class="btn btn-t btn-l" href="#write" data-buy-no="15"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Заказать</a>
         <button type="button" class="btn btn-o prod-share" data-share hidden><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать ссылку</button>
@@ -851,15 +867,15 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
       <p class="d-note">Наличие цветов на вашу дату уточнит флорист. Состав может немного отличаться: замену он согласует с вами. Цена из канала магазина, актуальна на 5 декабря 2026.</p>
 
       <div class="prod-terms">
-        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Скидка <b class="tv">5%</b> на первый заказ</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доставка по Казани — 389 ₽, от <b class="tv">6 000 ₽</b> бесплатно</span></li></ul>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Скидка <b class="tv">5%</b> на первый заказ</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доставка по Казани - 389 ₽, от <b class="tv">6 000 ₽</b> бесплатно</span></li></ul>
         <a class="link-arr" href="../../delivery/">Доставка и оплата <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
 
       <nav class="cat-links prod-cats" aria-label="Разделы каталога">
         <p class="f-l">Этот букет в разделах</p>
         <ul>
-          <li><a href="../../catalog/">Все букеты <span>134</span></a></li>
-<li><a href="../../catalog/hrizantemy/">Хризантемы <span>32</span></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽ <span>40</span></a></li>        </ul>
+          <li><a href="../../catalog/">Все букеты <span>133</span></a></li>
+<li><a href="../../catalog/hrizantemy/">Хризантемы <span>32</span></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽ <span>40</span></a></li>        </ul>
       </nav>
     </div>
   </div>
@@ -975,7 +991,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
         <button type="button" class="card-buy" data-buy aria-label="Заказать № 83, 2 990 ₽">Заказать</button>
       </li>
     </ul>
-    <p class="prod-back"><a class="link-arr" href="../../catalog/">Все 134 букета в каталоге <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="prod-back"><a class="link-arr" href="../../catalog/">Все 133 букета в каталоге <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -1006,7 +1022,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
 
         <form class="ord" id="ord" novalidate aria-labelledby="ordH">
           <h3 class="ord-h" id="ordH">Сообщение флористу</h3>
-          <p class="ord-sub">Всё ниже — по желанию. Адрес и открытку обсудите в чате: сайт их не собирает.</p>
+          <p class="ord-sub">Всё ниже - по желанию. Адрес и открытку обсудите в чате: сайт их не собирает.</p>
           <button type="button" class="link-btn ord-more" id="ordMore" aria-expanded="false" aria-controls="ordOpts" hidden>Добавить повод, дату и доставку</button>
           <p class="ord-alt" id="ordAlt" hidden>Хотите выбрать сами? <button type="button" class="link-btn" id="toCat">Смотреть букеты с ценами</button></p>
           <label class="fld" id="budFld" hidden><span>Сумма на букет, ₽</span><input id="oBudget" type="number" inputmode="numeric" min="0" step="100" placeholder="например, 3000"></label>
@@ -1059,16 +1075,16 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
     <div class="ftr-brand">
       <b>Яратам Flowers</b>
-      <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00–21:00</span>
+      <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00-21:00</span>
     </div>
     <nav aria-label="Разделы внизу">
-      <a href="../../catalog/">Каталог</a><a href="../../catalog/rozy/">Розы</a><a href="../../catalog/101-roza/">101 и 51 роза</a><a href="../../catalog/hrizantemy/">Хризантемы</a><a href="../../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../../catalog/do-3000/">До 3 000 ₽</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>
+      <a href="../../catalog/">Каталог</a><a href="../../catalog/rozy/">Розы</a><a href="../../catalog/101-roza/">101 роза</a><a href="../../catalog/hrizantemy/">Хризантемы</a><a href="../../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../../catalog/do-3000/">До 3 000 ₽</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>
     </nav>
-    <p class="ftr-demo">Демо-версия сайта, закрыта от поиска. Букеты и цены — из канала магазина в MAX (5 декабря 2026), отзывы и рейтинг — с Яндекс Карт. Сайт не отправляет и не хранит данные.</p>
+    <p class="ftr-demo">Демо-версия сайта, закрыта от поиска. Букеты и цены - из канала магазина в MAX (5 декабря 2026), отзывы и рейтинг - с Яндекс Карт. Сайт не отправляет и не хранит данные.</p>
   </div>
 </footer>
 
-<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKUTFF09ppeuuqdP8ZsBk3EnMlj8l17M9P0uYngE6idxrlDhZM", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "budgets": [{"id": "lt3", "label": "до 3 000 ₽", "min": 0, "max": 3000}, {"id": "3to5", "label": "3 000 – 5 000 ₽", "min": 3000, "max": 5000}, {"id": "5to10", "label": "5 000 – 10 000 ₽", "min": 5000, "max": 10000}, {"id": "gte10", "label": "от 10 000 ₽", "min": 10000, "max": null}], "types": [{"id": "bouquets", "label": "Букеты"}, {"id": "roses", "label": "Розы"}, {"id": "boxes", "label": "Коробки и корзины"}, {"id": "wedding", "label": "Свадебные"}, {"id": "newyear", "label": "Новогодние", "season": "newyear"}], "occasions": ["День рождения", "Маме", "Любимой", "Учителю", "18-летие", "Свадьба", "Новый год", "Без повода", "Другое"], "seasons": {"newyear": "Открываем заказы на ваши любимые зимние композиции из нобилиса!"}, "merged": {}, "items": [{"no": 15, "price": 2950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы с бантиками", "onPhoto": "«Трендовый букет с бантиками»", "pn": "", "desc": "", "full": ["../../img/c15-full-540.webp 540w, ../../img/c15-full-900.webp 900w", "../../img/c15-full-540.webp", 1080, 1649], "angles": [], "src": 978, "pick": false, "page": "catalog/buket-15/"}, {"no": 65, "price": 2650, "from": false, "types": ["bouquets", "roses"], "title": "Розовые кустовые розы в белом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c65-full-540.webp 540w, ../../img/c65-full-900.webp 900w", "../../img/c65-full-540.webp", 1080, 1522], "angles": [], "src": 1142, "pick": false, "page": ""}, {"no": 145, "price": 2700, "from": false, "types": ["bouquets"], "title": "Белые и пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c145-full-540.webp 540w, ../../img/c145-full-900.webp 900w", "../../img/c145-full-540.webp", 1082, 1920], "angles": [], "src": 1317, "pick": true, "page": ""}, {"no": 132, "price": 2700, "from": false, "types": ["bouquets"], "title": "Розовая гипсофила и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c132-full-540.webp 540w, ../../img/c132-full-900.webp 900w", "../../img/c132-full-540.webp", 1080, 1546], "angles": [], "src": 1296, "pick": true, "page": ""}, {"no": 21, "price": 2700, "from": false, "types": ["bouquets"], "title": "Жёлтые розы и герберы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c21-full-540.webp 540w, ../../img/c21-full-900.webp 900w", "../../img/c21-full-540.webp", 1080, 1622], "angles": [], "src": 995, "pick": false, "page": ""}, {"no": 114, "price": 2900, "from": false, "types": ["bouquets", "roses"], "title": "Красные розы в персиковом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c114-full-540.webp 540w, ../../img/c114-full-900.webp 900w", "../../img/c114-full-540.webp", 1080, 1565], "angles": [], "src": 1299, "pick": true, "page": ""}, {"no": 45, "price": 2900, "from": false, "types": ["bouquets", "roses"], "title": "Персиковые розы в кремовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c45-full-540.webp 540w, ../../img/c45-full-900.webp 900w", "../../img/c45-full-540.webp", 1080, 1390], "angles": [], "src": 1075, "pick": false, "page": ""}, {"no": 84, "price": 2990, "from": false, "types": ["bouquets"], "title": "Гортензия и розы в розовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c84-full-540.webp 540w, ../../img/c84-full-900.webp 900w", "../../img/c84-full-540.webp", 1080, 1258], "angles": [], "src": 1177, "pick": true, "page": ""}, {"no": 83, "price": 2990, "from": false, "types": ["bouquets"], "title": "Розово-белый букет", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c83-full-540.webp 540w, ../../img/c83-full-900.webp 900w", "../../img/c83-full-540.webp", 1080, 1751], "angles": [], "src": 1176, "pick": true, "page": ""}], "quick": {}, "page": {"id": "prod_15", "root": "../../", "fixed": {}, "back": "К букету"}}</script>
+<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKUTFF09ppeuuqdP8ZsBk3EnMlj8l17M9P0uYngE6idxrlDhZM", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "budgets": [{"id": "lt3", "label": "до 3 000 ₽", "min": 0, "max": 3000}, {"id": "3to5", "label": "3 000 - 5 000 ₽", "min": 3000, "max": 5000}, {"id": "5to10", "label": "5 000 - 10 000 ₽", "min": 5000, "max": 10000}, {"id": "gte10", "label": "от 10 000 ₽", "min": 10000, "max": null}], "types": [{"id": "bouquets", "label": "Букеты"}, {"id": "roses", "label": "Розы"}, {"id": "boxes", "label": "Коробки и корзины"}, {"id": "wedding", "label": "Свадебные"}, {"id": "newyear", "label": "Новогодние", "season": "newyear"}], "occasions": ["День рождения", "Маме", "Любимой", "Учителю", "18-летие", "Свадьба", "Новый год", "Без повода", "Другое"], "seasons": {"newyear": "Открываем заказы на ваши любимые зимние композиции из нобилиса!"}, "merged": {"93": 82}, "items": [{"no": 15, "price": 2950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы с бантиками", "onPhoto": "\"Трендовый букет с бантиками\"", "pn": "", "desc": "", "full": ["../../img/c15-full-540.webp 540w, ../../img/c15-full-900.webp 900w", "../../img/c15-full-540.webp", 1080, 1649], "angles": [], "src": 978, "pick": false, "page": "catalog/buket-15/"}, {"no": 65, "price": 2650, "from": false, "types": ["bouquets", "roses"], "title": "Розовые кустовые розы в белом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c65-full-540.webp 540w, ../../img/c65-full-900.webp 900w", "../../img/c65-full-540.webp", 1080, 1522], "angles": [], "src": 1142, "pick": false, "page": ""}, {"no": 145, "price": 2700, "from": false, "types": ["bouquets"], "title": "Белые и пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c145-full-540.webp 540w, ../../img/c145-full-900.webp 900w", "../../img/c145-full-540.webp", 1082, 1920], "angles": [], "src": 1317, "pick": true, "page": ""}, {"no": 132, "price": 2700, "from": false, "types": ["bouquets"], "title": "Розовая гипсофила и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c132-full-540.webp 540w, ../../img/c132-full-900.webp 900w", "../../img/c132-full-540.webp", 1080, 1546], "angles": [], "src": 1296, "pick": true, "page": ""}, {"no": 21, "price": 2700, "from": false, "types": ["bouquets"], "title": "Жёлтые розы и герберы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c21-full-540.webp 540w, ../../img/c21-full-900.webp 900w", "../../img/c21-full-540.webp", 1080, 1622], "angles": [], "src": 995, "pick": false, "page": ""}, {"no": 114, "price": 2900, "from": false, "types": ["bouquets", "roses"], "title": "Красные розы в персиковом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c114-full-540.webp 540w, ../../img/c114-full-900.webp 900w", "../../img/c114-full-540.webp", 1080, 1565], "angles": [], "src": 1299, "pick": true, "page": ""}, {"no": 45, "price": 2900, "from": false, "types": ["bouquets", "roses"], "title": "Персиковые розы в кремовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c45-full-540.webp 540w, ../../img/c45-full-900.webp 900w", "../../img/c45-full-540.webp", 1080, 1390], "angles": [], "src": 1075, "pick": false, "page": ""}, {"no": 84, "price": 2990, "from": false, "types": ["bouquets"], "title": "Гортензия и розы в розовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c84-full-540.webp 540w, ../../img/c84-full-900.webp 900w", "../../img/c84-full-540.webp", 1080, 1258], "angles": [], "src": 1177, "pick": true, "page": ""}, {"no": 83, "price": 2990, "from": false, "types": ["bouquets"], "title": "Розово-белый букет", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c83-full-540.webp 540w, ../../img/c83-full-900.webp 900w", "../../img/c83-full-540.webp", 1080, 1751], "angles": [], "src": 1176, "pick": true, "page": ""}], "quick": {}, "page": {"id": "prod_15", "root": "../../", "fixed": {}, "back": "К букету"}}</script>
 <script>
 (() => {
   "use strict";
@@ -1078,6 +1094,23 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   const P = new URLSearchParams(location.search);
   const NONAV = P.has("nonav");
   D.documentElement.classList.add("js");
+  const fitHeads = () => {
+    for (const h of D.querySelectorAll("h1, h2")) {
+      h.style.fontSize = ""; h.style.overflowWrap = "";
+      if (!D.documentElement.classList.contains("fs-big") || h.clientWidth < 4) continue;
+      h.style.overflowWrap = "normal";
+      if (h.scrollWidth <= h.clientWidth + 1) { h.style.overflowWrap = ""; continue; }
+      const c0 = parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = c0 + "px";
+      let d = c0 * c0 / parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = d + "px";
+      for (let i = 0; i < 12 && h.scrollWidth > h.clientWidth + 1; i++) { d *= 0.95; h.style.fontSize = d + "px"; }
+      if (h.scrollWidth > h.clientWidth + 1) h.style.overflowWrap = "";
+    }
+  };
+  const bigText = () => { D.documentElement.classList.toggle("fs-big", parseFloat(getComputedStyle(D.body).fontSize) >= 15.5 * 1.35); fitHeads(); };
+  bigText(); addEventListener("resize", bigText);
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(bigText);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   const rub = n => nb(n) + " ₽";
@@ -1400,10 +1433,10 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     } catch (e) { return false; }
   }
   const status = t => { $("#status").textContent = t; };
-  const SENT = "Заказ уйдёт, только когда вы нажмёте «Отправить» в чате.";
+  const SENT = "Заказ уйдёт, только когда вы нажмёте \"Отправить\" в чате.";
   $("#copyMsg").addEventListener("click", async () => {
     if (await copyText(message())) status("Текст скопирован. Откройте чат, вставьте текст и отправьте. " + SENT);
-    else { selectMsg(); status("Скопировать автоматически не вышло: текст выделен — скопируйте его вручную и вставьте в чат."); }
+    else { selectMsg(); status("Скопировать автоматически не вышло: текст выделен - скопируйте его вручную и вставьте в чат."); }
   });
   $("#send").addEventListener("click", async e => {
     const a = e.target.closest("[data-send]"); if (!a) return;
@@ -1412,7 +1445,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     if (!ok) selectMsg();
     status(`Открываем чат ${ch.label}. ` + (ok
       ? (ch.prefill === "text" ? "Текст скопирован: если он не появился в поле ввода, вставьте его. " : "Текст скопирован, вставьте его в чат. ")
-      : "Скопировать автоматически не вышло: текст выделен — скопируйте его вручную. ") + SENT);
+      : "Скопировать автоматически не вышло: текст выделен - скопируйте его вручную. ") + SENT);
   });
   $("#callBtn").addEventListener("click", e => {
     if (NONAV) e.preventDefault();
@@ -1468,7 +1501,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   if (more) more.addEventListener("click", () => { $("#revGrid").classList.add("all"); more.hidden = true; });
   $$(".phrase").forEach(b => b.addEventListener("click", async () => {
     const ok = await copyText(b.dataset.phrase);
-    $("#phStatus").textContent = ok ? `Скопировано: «${b.dataset.phrase}». Вставьте в сообщение флористу.` : "Не получилось скопировать — выделите фразу вручную.";
+    $("#phStatus").textContent = ok ? `Скопировано: "${b.dataset.phrase}". Вставьте в сообщение флористу.` : "Не получилось скопировать - выделите фразу вручную.";
   }));
 })();
 
