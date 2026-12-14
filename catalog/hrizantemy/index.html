@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rKIRFEXqQmPmWzVeUn1kgl3t88cWoDWBAvZU41cw5p4=' 'sha256-eKWolACTt2ExmEfSZJC3iF0werUtlTDDu3ACcdD+Xd0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Jl5i584L3ZNnmmSqAOobQ6R+nzgMn6SPplEZgOe0NKE=' 'sha256-79qSLL+92GoRMsooh4Wd1fosqvjObApeI1nnlTc76zk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Демо · Хризантемы в Казани - букеты с ценами, Яратам Flowers</title>
-<meta name="description" content="32 букета с хризантемами с ценами от 1 950 ₽ до 9 900 ₽: букеты, коробки и корзины. Цветочный магазин Яратам Flowers на Сахарова, 15 в Казани.">
+<meta name="description" content="32 букета с хризантемами с ценами от 1 950 ₽ до 9 900 ₽: букеты, коробки и корзины. Цветочный магазин Яратам Flowers на Сахарова, 15 в Казани.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#FBF3DE">
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -405,9 +405,9 @@ html:not(.js) .card-buy{display:none}
   .ct-grid{grid-template-columns:1.2fr 1.4fr}
   .ct-logo{grid-column:1/-1}
   .faq-grid{grid-template-columns:1.6fr 1fr;align-items:start;gap:40px}
-  .remote-grid{grid-template-columns:1fr 1.2fr;align-items:end;gap:48px}
-  .remote-grid>div:first-child{padding-bottom:72px}
-  .remote-q{margin:0;padding:44px 0 72px 44px;align-self:stretch;align-content:end}
+  .remote{padding-bottom:64px}
+  .remote-grid{grid-template-columns:1fr 1.2fr;align-items:center;gap:48px}   
+  .remote-q{margin:0;padding:40px 0 40px 44px;align-self:center;align-content:start}
   .remote-q .q{border-top:0;padding-top:0}
   .q:has(img){grid-template-columns:120px minmax(0,1fr)}
   .q img{width:120px;height:150px}
@@ -486,9 +486,9 @@ html:not(.js) .card-buy{display:none}
   .how-in{display:grid;grid-template-columns:minmax(240px,.6fr) 2fr;gap:40px;align-items:start}
   .steps{grid-template-columns:repeat(4,1fr);margin-top:8px}
   .reviews,.faq,.contacts{padding:72px 0 80px}
-  .remote{padding:72px 0 0}
+  .remote{padding:72px 0}
   .remote-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px}
-  .remote-q{margin-top:64px}
+  .remote-q{margin-top:0}
   .rev-top{grid-template-columns:auto minmax(0,1fr) minmax(320px,.8fr);gap:24px 56px}
   .rev-score{grid-column:auto;flex-direction:column;align-items:flex-start}
   .grid-rev{columns:4;column-gap:40px}
@@ -739,6 +739,21 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   .prod-h{font-size:40px}
   .prod-angles{grid-template-columns:repeat(3,minmax(0,180px))}
 }
+@media (max-width:639.98px){
+  .hbs{display:flex;flex-wrap:wrap}                                  
+  .hb{flex:1 1 calc(50% - 4px)}
+  .feat-go{display:flex;flex-wrap:wrap}                              
+  .feat-go .go{flex:1 1 calc(50% - 5px)}
+  .feat-go .go-all{flex-basis:100%}
+  .feat-go .go:not(.go-all){grid-template-columns:44px auto}
+  .rev-top{grid-template-columns:minmax(0,1fr)}                      
+}
+@media (max-width:419.98px){.feat-go .go:not(.go-all){grid-template-columns:auto}}
+@media (max-width:639.98px){.fs-big .grid{grid-template-columns:minmax(0,1fr)}}   
+.hdr-where span{white-space:normal}                                  
+.card-l{flex-wrap:wrap}                                              
+.maps a{white-space:nowrap}                                          
+body{overflow-wrap:break-word}                                       
 
 </style>
 </head>
@@ -781,6 +796,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   </div>
 </div>
 
+
 <header class="hdr" id="top">
   <div class="w hdr-in">
     <a class="logo" href="../../" aria-label="Яратам Flowers, на главную">
@@ -789,7 +805,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     </a>
     <div class="hdr-where">
       <span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Сахарова, 15<span class="hide-s">, Казань</span></span>
-      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00–21:00<span class="hide-s">&nbsp;без выходных</span></span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00-21:00<span class="hide-s">&nbsp;без выходных</span></span>
     </div>
     <nav class="hdr-nav" aria-label="Разделы">
 <a href="../../catalog/" aria-current="true">Каталог</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>    </nav>
@@ -797,9 +813,9 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     <details class="mnav" id="mnav">
       <summary aria-label="Меню разделов"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Меню</span></summary>
       <nav class="mnav-p" aria-label="Разделы">
-        <a class="mnav-cat" href="../../catalog/" aria-current="true">Каталог<small>134 букета</small></a>
+        <a class="mnav-cat" href="../../catalog/" aria-current="true">Каталог<small>133 букета</small></a>
         <ul class="mnav-sub">
-<li><a href="../../catalog/rozy/">Розы<small>41</small></a></li><li><a href="../../catalog/101-roza/">101 и 51 роза<small>6</small></a></li><li><a href="../../catalog/hrizantemy/" aria-current="page">Хризантемы<small>32</small></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины<small>53</small></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽<small>40</small></a></li>        </ul>
+<li><a href="../../catalog/rozy/">Розы<small>40</small></a></li><li><a href="../../catalog/101-roza/">101 роза<small>3</small></a></li><li><a href="../../catalog/hrizantemy/" aria-current="page">Хризантемы<small>32</small></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины<small>53</small></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽<small>40</small></a></li>        </ul>
 <a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>      </nav>
     </details>
   </div>
@@ -820,7 +836,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   <div class="w">
     <div class="cat-head">
       <h1 id="catH">Хризантемы и букеты с хризантемами</h1>
-      <p class="lead">32 букета с хризантемами из канала магазина, от 1 950 ₽ до 9 900 ₽.</p>
+      <p class="lead">32 букета с хризантемами из канала магазина, от 1 950 ₽ до 9 900 ₽.</p>
     </div>
 
     <div class="filters filters-one" id="filters">
@@ -828,13 +844,13 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
         <p class="f-l" id="budL">Бюджет</p>
         <div class="budgets" id="budgets">
           <button type="button" class="bud" data-budget="lt3" aria-pressed="false">
-            <span class="bud-t">до 3 000 ₽</span><span class="bud-n" data-n>17</span>
+            <span class="bud-t">до 3 000 ₽</span><span class="bud-n" data-n>17</span>
           </button>
           <button type="button" class="bud" data-budget="3to5" aria-pressed="false">
-            <span class="bud-t">3 000 – 5 000 ₽</span><span class="bud-n" data-n>10</span>
+            <span class="bud-t">3 000 - 5 000 ₽</span><span class="bud-n" data-n>10</span>
           </button>
           <button type="button" class="bud" data-budget="5to10" aria-pressed="false">
-            <span class="bud-t">5 000 – 10 000 ₽</span><span class="bud-n" data-n>5</span>
+            <span class="bud-t">5 000 - 10 000 ₽</span><span class="bud-n" data-n>5</span>
           </button>
         </div>
       </div>
@@ -1292,17 +1308,17 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
       <p><b>Нужен другой букет?</b> Флорист соберёт под вашу сумму и повод. Номера из каталога можно приложить как пример.</p>
       <a class="btn btn-o btn-s" href="#order" data-custom>Собрать под мою сумму</a>
     </div>
-    <p class="cat-note">Цены — из постов канала и подборки магазина, актуальны на 5 декабря 2026. Наличие цветов на нужную дату уточнит флорист.</p>
+    <p class="cat-note">Цены - из постов канала и подборки магазина, актуальны на 5 декабря 2026. Наличие цветов на нужную дату уточнит флорист.</p>
 
     <div class="cat-more">
       <nav class="cat-links" aria-label="Разделы каталога">
         <p class="f-l">Разделы каталога</p>
         <ul>
-          <li><a href="../../catalog/">Все букеты <span>134</span></a></li>
-<li><a href="../../catalog/rozy/">Розы <span>41</span></a></li><li><a href="../../catalog/101-roza/">101 и 51 роза <span>6</span></a></li><li><a href="../../catalog/hrizantemy/" aria-current="page">Хризантемы <span>32</span></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины <span>53</span></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽ <span>40</span></a></li>        </ul>
+          <li><a href="../../catalog/">Все букеты <span>133</span></a></li>
+<li><a href="../../catalog/rozy/">Розы <span>40</span></a></li><li><a href="../../catalog/101-roza/">101 роза <span>3</span></a></li><li><a href="../../catalog/hrizantemy/" aria-current="page">Хризантемы <span>32</span></a></li><li><a href="../../catalog/korobki-i-korziny/">Коробки и корзины <span>53</span></a></li><li><a href="../../catalog/do-3000/">До 3 000 ₽ <span>40</span></a></li>        </ul>
       </nav>
       <div class="cat-terms">
-        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Скидка <b class="tv">5%</b> на первый заказ</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доставка по Казани — 389 ₽, от <b class="tv">6 000 ₽</b> бесплатно</span></li></ul>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Скидка <b class="tv">5%</b> на первый заказ</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доставка по Казани - 389 ₽, от <b class="tv">6 000 ₽</b> бесплатно</span></li></ul>
         <a class="link-arr" href="../../delivery/">Доставка и оплата <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -1335,7 +1351,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
 
         <form class="ord" id="ord" novalidate aria-labelledby="ordH">
           <h3 class="ord-h" id="ordH">Сообщение флористу</h3>
-          <p class="ord-sub">Всё ниже — по желанию. Адрес и открытку обсудите в чате: сайт их не собирает.</p>
+          <p class="ord-sub">Всё ниже - по желанию. Адрес и открытку обсудите в чате: сайт их не собирает.</p>
           <button type="button" class="link-btn ord-more" id="ordMore" aria-expanded="false" aria-controls="ordOpts" hidden>Добавить повод, дату и доставку</button>
           <p class="ord-alt" id="ordAlt" hidden>Хотите выбрать сами? <button type="button" class="link-btn" id="toCat">Смотреть букеты с ценами</button></p>
           <label class="fld" id="budFld" hidden><span>Сумма на букет, ₽</span><input id="oBudget" type="number" inputmode="numeric" min="0" step="100" placeholder="например, 3000"></label>
@@ -1388,16 +1404,16 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
     <div class="ftr-brand">
       <b>Яратам Flowers</b>
-      <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00–21:00</span>
+      <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00-21:00</span>
     </div>
     <nav aria-label="Разделы внизу">
-      <a href="../../catalog/">Каталог</a><a href="../../catalog/rozy/">Розы</a><a href="../../catalog/101-roza/">101 и 51 роза</a><a href="../../catalog/hrizantemy/">Хризантемы</a><a href="../../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../../catalog/do-3000/">До 3 000 ₽</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>
+      <a href="../../catalog/">Каталог</a><a href="../../catalog/rozy/">Розы</a><a href="../../catalog/101-roza/">101 роза</a><a href="../../catalog/hrizantemy/">Хризантемы</a><a href="../../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../../catalog/do-3000/">До 3 000 ₽</a><a href="../../delivery/">Доставка и оплата</a><a href="../../delivery/#remote">Из другого города</a><a href="../../#reviews">Отзывы</a><a href="../../contacts/">Контакты</a>
     </nav>
-    <p class="ftr-demo">Демо-версия сайта, закрыта от поиска. Букеты и цены — из канала магазина в MAX (5 декабря 2026), отзывы и рейтинг — с Яндекс Карт. Сайт не отправляет и не хранит данные.</p>
+    <p class="ftr-demo">Демо-версия сайта, закрыта от поиска. Букеты и цены - из канала магазина в MAX (5 декабря 2026), отзывы и рейтинг - с Яндекс Карт. Сайт не отправляет и не хранит данные.</p>
   </div>
 </footer>
 
-<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKUTFF09ppeuuqdP8ZsBk3EnMlj8l17M9P0uYngE6idxrlDhZM", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "budgets": [{"id": "lt3", "label": "до 3 000 ₽", "min": 0, "max": 3000}, {"id": "3to5", "label": "3 000 – 5 000 ₽", "min": 3000, "max": 5000}, {"id": "5to10", "label": "5 000 – 10 000 ₽", "min": 5000, "max": 10000}, {"id": "gte10", "label": "от 10 000 ₽", "min": 10000, "max": null}], "types": [{"id": "bouquets", "label": "Букеты"}, {"id": "roses", "label": "Розы"}, {"id": "boxes", "label": "Коробки и корзины"}, {"id": "wedding", "label": "Свадебные"}, {"id": "newyear", "label": "Новогодние", "season": "newyear"}], "occasions": ["День рождения", "Маме", "Любимой", "Учителю", "18-летие", "Свадьба", "Новый год", "Без повода", "Другое"], "seasons": {"newyear": "Открываем заказы на ваши любимые зимние композиции из нобилиса!"}, "merged": {}, "items": [{"no": 145, "price": 2700, "from": false, "types": ["bouquets"], "title": "Белые и пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c145-full-540.webp 540w, ../../img/c145-full-900.webp 900w", "../../img/c145-full-540.webp", 1082, 1920], "angles": [], "src": 1317, "pick": true, "page": ""}, {"no": 132, "price": 2700, "from": false, "types": ["bouquets"], "title": "Розовая гипсофила и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c132-full-540.webp 540w, ../../img/c132-full-900.webp 900w", "../../img/c132-full-540.webp", 1080, 1546], "angles": [], "src": 1296, "pick": true, "page": ""}, {"no": 94, "price": 3950, "from": false, "types": ["bouquets", "roses"], "title": "Кремовые кустовые розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c94-full-540.webp 540w, ../../img/c94-full-900.webp 900w", "../../img/c94-full-540.webp", 1015, 1411], "angles": [["../../img/c94-a1-540.webp 540w, ../../img/c94-a1-900.webp 900w", "../../img/c94-a1-540.webp", 1058, 1574]], "src": 1195, "pick": true, "page": ""}, {"no": 153, "price": 4100, "from": false, "types": ["bouquets"], "title": "Альстромерия, кустовые розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c153-full-540.webp 540w, ../../img/c153-full-900.webp 900w", "../../img/c153-full-540.webp", 1031, 1411], "angles": [], "src": 1392, "pick": true, "page": ""}, {"no": 137, "price": 4200, "from": false, "types": ["boxes"], "title": "Плетёная корзинка с розами и хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c137-full-540.webp 540w, ../../img/c137-full-900.webp 900w", "../../img/c137-full-540.webp", 1080, 1508], "angles": [], "src": 1318, "pick": true, "page": ""}, {"no": 152, "price": 4500, "from": false, "types": ["bouquets"], "title": "Фиолетовые хризантемы и кустовые розы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c152-full-540.webp 540w, ../../img/c152-full-900.webp 900w", "../../img/c152-full-540.webp", 1069, 1479], "angles": [], "src": 1391, "pick": true, "page": ""}, {"no": 135, "price": 4950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы в бежевой упаковке", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c135-full-540.webp 540w, ../../img/c135-full-900.webp 900w", "../../img/c135-full-540.webp", 1069, 1431], "angles": [], "src": 1313, "pick": true, "page": ""}, {"no": 55, "price": 5500, "from": false, "types": ["bouquets"], "title": "Красные розы и бордовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c55-full-540.webp 540w, ../../img/c55-full-900.webp 900w", "../../img/c55-full-540.webp", 1080, 1665], "angles": [], "src": 1111, "pick": true, "page": ""}, {"no": 139, "price": 9900, "from": false, "types": ["bouquets"], "title": "Большой букет фиолетовых хризантем", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c139-full-540.webp 540w, ../../img/c139-full-900.webp 900w", "../../img/c139-full-540.webp", 1280, 1707], "angles": [], "src": 1322, "pick": true, "page": "catalog/buket-139/"}, {"no": 13, "price": 1950, "from": false, "types": ["boxes"], "title": "Разноцветные хризантемы в коробке", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c13-full-540.webp 540w, ../../img/c13-full-900.webp 900w", "../../img/c13-full-540.webp", 1080, 1482], "angles": [], "src": 970, "pick": false, "page": ""}, {"no": 80, "price": 1990, "from": false, "types": ["bouquets"], "title": "Белые и сиреневые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c80-full-540.webp 540w, ../../img/c80-full-900.webp 900w", "../../img/c80-full-540.webp", 1080, 1664], "angles": [], "src": 1169, "pick": false, "page": ""}, {"no": 72, "price": 1990, "from": false, "types": ["bouquets"], "title": "Белые хризантемы и альстромерия", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c72-full-540.webp 540w, ../../img/c72-full-900.webp 900w", "../../img/c72-full-540.webp", 1080, 1663], "angles": [], "src": 1156, "pick": false, "page": ""}, {"no": 53, "price": 2050, "from": false, "types": ["bouquets"], "title": "Персиковые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c53-full-540.webp 540w, ../../img/c53-full-900.webp 900w", "../../img/c53-full-540.webp", 1125, 1750], "angles": [], "src": 1102, "pick": false, "page": ""}, {"no": 25, "price": 2100, "from": false, "types": ["bouquets"], "title": "Голубые хризантемы с ромашкой", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c25-full-540.webp 540w, ../../img/c25-full-900.webp 900w", "../../img/c25-full-540.webp", 1080, 1624], "angles": [], "src": 1010, "pick": false, "page": ""}, {"no": 23, "price": 2200, "from": false, "types": ["boxes"], "title": "Розовая коробка, розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c23-full-540.webp 540w, ../../img/c23-full-900.webp 900w", "../../img/c23-full-540.webp", 1080, 1711], "angles": [], "src": 1008, "pick": false, "page": ""}, {"no": 39, "price": 2250, "from": false, "types": ["bouquets"], "title": "Пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c39-full-540.webp 540w, ../../img/c39-full-900.webp 900w", "../../img/c39-full-540.webp", 1080, 1920], "angles": [], "src": 1058, "pick": false, "page": ""}, {"no": 90, "price": 2400, "from": false, "types": ["bouquets"], "title": "Розовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c90-full-540.webp 540w, ../../img/c90-full-900.webp 900w", "../../img/c90-full-540.webp", 1080, 1776], "angles": [], "src": 1189, "pick": false, "page": ""}, {"no": 26, "price": 2400, "from": false, "types": ["bouquets"], "title": "Розовый букет с хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c26-full-540.webp 540w, ../../img/c26-full-900.webp 900w", "../../img/c26-full-540.webp", 1080, 1592], "angles": [], "src": 1011, "pick": false, "page": ""}, {"no": 77, "price": 2450, "from": false, "types": ["boxes"], "title": "Коробка с голубыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c77-full-540.webp 540w, ../../img/c77-full-900.webp 900w", "../../img/c77-full-540.webp", 1080, 1801], "angles": [], "src": 1166, "pick": false, "page": ""}, {"no": 81, "price": 2500, "from": false, "types": ["bouquets"], "title": "Персиковые хризантемы с хлопком", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c81-full-540.webp 540w, ../../img/c81-full-900.webp 900w", "../../img/c81-full-540.webp", 1080, 1920], "angles": [], "src": 1174, "pick": false, "page": ""}, {"no": 78, "price": 2500, "from": false, "types": ["boxes"], "title": "Сумочка с белыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c78-full-540.webp 540w, ../../img/c78-full-900.webp 900w", "../../img/c78-full-540.webp", 1080, 1777], "angles": [], "src": 1167, "pick": false, "page": ""}, {"no": 29, "price": 2580, "from": false, "types": ["bouquets"], "title": "Сиреневые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c29-full-540.webp 540w, ../../img/c29-full-900.webp 900w", "../../img/c29-full-540.webp", 1080, 1920], "angles": [], "src": 1025, "pick": false, "page": ""}, {"no": 51, "price": 2600, "from": false, "types": ["bouquets"], "title": "Белая гортензия и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c51-full-540.webp 540w, ../../img/c51-full-900.webp 720w", "../../img/c51-full-540.webp", 720, 1280], "angles": [], "src": 1098, "pick": false, "page": ""}, {"no": 15, "price": 2950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы с бантиками", "onPhoto": "«Трендовый букет с бантиками»", "pn": "", "desc": "", "full": ["../../img/c15-full-540.webp 540w, ../../img/c15-full-900.webp 900w", "../../img/c15-full-540.webp", 1080, 1649], "angles": [], "src": 978, "pick": false, "page": "catalog/buket-15/"}, {"no": 46, "price": 3450, "from": false, "types": ["bouquets"], "title": "Персиковые розы и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c46-full-540.webp 540w, ../../img/c46-full-900.webp 900w", "../../img/c46-full-540.webp", 1080, 1920], "angles": [], "src": 1078, "pick": false, "page": ""}, {"no": 70, "price": 3900, "from": false, "types": ["bouquets"], "title": "Крупные фиолетовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c70-full-540.webp 540w, ../../img/c70-full-900.webp 900w", "../../img/c70-full-540.webp", 1440, 1920], "angles": [], "src": 1153, "pick": false, "page": ""}, {"no": 17, "price": 3900, "from": false, "types": ["bouquets"], "title": "Лилии и хризантемы в зелёном", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c17-full-540.webp 540w, ../../img/c17-full-900.webp 900w", "../../img/c17-full-540.webp", 1080, 1862], "angles": [], "src": 984, "pick": false, "page": ""}, {"no": 75, "price": 4200, "from": false, "types": ["boxes"], "title": "Корзинка: сиреневые хризантемы и белые розы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c75-full-540.webp 540w, ../../img/c75-full-900.webp 900w", "../../img/c75-full-540.webp", 1080, 1667], "angles": [], "src": 1162, "pick": false, "page": ""}, {"no": 38, "price": 4200, "from": false, "types": ["bouquets"], "title": "Розовый с бордовыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c38-full-540.webp 540w, ../../img/c38-full-900.webp 900w", "../../img/c38-full-540.webp", 1125, 1816], "angles": [], "src": 1053, "pick": false, "page": ""}, {"no": 87, "price": 6900, "from": false, "types": ["boxes"], "title": "Корзина: красные розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c87-full-540.webp 540w, ../../img/c87-full-900.webp 900w", "../../img/c87-full-540.webp", 1080, 1466], "angles": [], "src": 1180, "pick": false, "page": ""}, {"no": 63, "price": 7500, "from": false, "types": ["boxes"], "title": "Корзина: хризантемы и гвоздики", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c63-full-540.webp 540w, ../../img/c63-full-900.webp 900w", "../../img/c63-full-540.webp", 1080, 1524], "angles": [], "src": 1135, "pick": false, "page": ""}, {"no": 44, "price": 7500, "from": false, "types": ["bouquets"], "title": "Тёмные хризантемы в розовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c44-full-540.webp 540w, ../../img/c44-full-900.webp 900w", "../../img/c44-full-540.webp", 1065, 1417], "angles": [], "src": 1074, "pick": false, "page": ""}], "quick": {}, "page": {"id": "cat_chrysanthemums", "root": "../../", "fixed": {"w": "букет с хризантемами"}, "back": "К букетам"}}</script>
+<script id="cfg" type="application/json">{"phone": "+79874059669", "channels": {"max": {"label": "MAX", "url": "https://max.ru/u/f9LHodD0cOKUTFF09ppeuuqdP8ZsBk3EnMlj8l17M9P0uYngE6idxrlDhZM", "prefill": "none"}, "whatsapp": {"label": "WhatsApp", "url": "https://wa.me/79874059669", "prefill": "text"}, "telegram": {"label": "Telegram", "url": "https://t.me/Yaratamflowerskzn", "prefill": "text"}}, "order": ["max", "whatsapp", "telegram"], "budgets": [{"id": "lt3", "label": "до 3 000 ₽", "min": 0, "max": 3000}, {"id": "3to5", "label": "3 000 - 5 000 ₽", "min": 3000, "max": 5000}, {"id": "5to10", "label": "5 000 - 10 000 ₽", "min": 5000, "max": 10000}, {"id": "gte10", "label": "от 10 000 ₽", "min": 10000, "max": null}], "types": [{"id": "bouquets", "label": "Букеты"}, {"id": "roses", "label": "Розы"}, {"id": "boxes", "label": "Коробки и корзины"}, {"id": "wedding", "label": "Свадебные"}, {"id": "newyear", "label": "Новогодние", "season": "newyear"}], "occasions": ["День рождения", "Маме", "Любимой", "Учителю", "18-летие", "Свадьба", "Новый год", "Без повода", "Другое"], "seasons": {"newyear": "Открываем заказы на ваши любимые зимние композиции из нобилиса!"}, "merged": {"93": 82}, "items": [{"no": 145, "price": 2700, "from": false, "types": ["bouquets"], "title": "Белые и пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c145-full-540.webp 540w, ../../img/c145-full-900.webp 900w", "../../img/c145-full-540.webp", 1082, 1920], "angles": [], "src": 1317, "pick": true, "page": ""}, {"no": 132, "price": 2700, "from": false, "types": ["bouquets"], "title": "Розовая гипсофила и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c132-full-540.webp 540w, ../../img/c132-full-900.webp 900w", "../../img/c132-full-540.webp", 1080, 1546], "angles": [], "src": 1296, "pick": true, "page": ""}, {"no": 94, "price": 3950, "from": false, "types": ["bouquets", "roses"], "title": "Кремовые кустовые розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c94-full-540.webp 540w, ../../img/c94-full-900.webp 900w", "../../img/c94-full-540.webp", 1015, 1411], "angles": [["../../img/c94-a1-540.webp 540w, ../../img/c94-a1-900.webp 900w", "../../img/c94-a1-540.webp", 1058, 1574]], "src": 1195, "pick": true, "page": ""}, {"no": 153, "price": 4100, "from": false, "types": ["bouquets"], "title": "Альстромерия, кустовые розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c153-full-540.webp 540w, ../../img/c153-full-900.webp 900w", "../../img/c153-full-540.webp", 1031, 1411], "angles": [], "src": 1392, "pick": true, "page": ""}, {"no": 137, "price": 4200, "from": false, "types": ["boxes"], "title": "Плетёная корзинка с розами и хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c137-full-540.webp 540w, ../../img/c137-full-900.webp 900w", "../../img/c137-full-540.webp", 1080, 1508], "angles": [], "src": 1318, "pick": true, "page": ""}, {"no": 152, "price": 4500, "from": false, "types": ["bouquets"], "title": "Фиолетовые хризантемы и кустовые розы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c152-full-540.webp 540w, ../../img/c152-full-900.webp 900w", "../../img/c152-full-540.webp", 1069, 1479], "angles": [], "src": 1391, "pick": true, "page": ""}, {"no": 135, "price": 4950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы в бежевой упаковке", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c135-full-540.webp 540w, ../../img/c135-full-900.webp 900w", "../../img/c135-full-540.webp", 1069, 1431], "angles": [], "src": 1313, "pick": true, "page": ""}, {"no": 55, "price": 5500, "from": false, "types": ["bouquets"], "title": "Красные розы и бордовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c55-full-540.webp 540w, ../../img/c55-full-900.webp 900w", "../../img/c55-full-540.webp", 1080, 1665], "angles": [], "src": 1111, "pick": true, "page": ""}, {"no": 139, "price": 9900, "from": false, "types": ["bouquets"], "title": "Большой букет фиолетовых хризантем", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c139-full-540.webp 540w, ../../img/c139-full-900.webp 900w", "../../img/c139-full-540.webp", 1280, 1707], "angles": [], "src": 1322, "pick": true, "page": "catalog/buket-139/"}, {"no": 13, "price": 1950, "from": false, "types": ["boxes"], "title": "Разноцветные хризантемы в коробке", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c13-full-540.webp 540w, ../../img/c13-full-900.webp 900w", "../../img/c13-full-540.webp", 1080, 1482], "angles": [], "src": 970, "pick": false, "page": ""}, {"no": 80, "price": 1990, "from": false, "types": ["bouquets"], "title": "Белые и сиреневые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c80-full-540.webp 540w, ../../img/c80-full-900.webp 900w", "../../img/c80-full-540.webp", 1080, 1664], "angles": [], "src": 1169, "pick": false, "page": ""}, {"no": 72, "price": 1990, "from": false, "types": ["bouquets"], "title": "Белые хризантемы и альстромерия", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c72-full-540.webp 540w, ../../img/c72-full-900.webp 900w", "../../img/c72-full-540.webp", 1080, 1663], "angles": [], "src": 1156, "pick": false, "page": ""}, {"no": 53, "price": 2050, "from": false, "types": ["bouquets"], "title": "Персиковые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c53-full-540.webp 540w, ../../img/c53-full-900.webp 900w", "../../img/c53-full-540.webp", 1125, 1750], "angles": [], "src": 1102, "pick": false, "page": ""}, {"no": 25, "price": 2100, "from": false, "types": ["bouquets"], "title": "Голубые хризантемы с ромашкой", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c25-full-540.webp 540w, ../../img/c25-full-900.webp 900w", "../../img/c25-full-540.webp", 1080, 1624], "angles": [], "src": 1010, "pick": false, "page": ""}, {"no": 23, "price": 2200, "from": false, "types": ["boxes"], "title": "Розовая коробка, розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c23-full-540.webp 540w, ../../img/c23-full-900.webp 900w", "../../img/c23-full-540.webp", 1080, 1711], "angles": [], "src": 1008, "pick": false, "page": ""}, {"no": 39, "price": 2250, "from": false, "types": ["bouquets"], "title": "Пудровые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c39-full-540.webp 540w, ../../img/c39-full-900.webp 900w", "../../img/c39-full-540.webp", 1080, 1920], "angles": [], "src": 1058, "pick": false, "page": ""}, {"no": 90, "price": 2400, "from": false, "types": ["bouquets"], "title": "Розовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c90-full-540.webp 540w, ../../img/c90-full-900.webp 900w", "../../img/c90-full-540.webp", 1080, 1776], "angles": [], "src": 1189, "pick": false, "page": ""}, {"no": 26, "price": 2400, "from": false, "types": ["bouquets"], "title": "Розовый букет с хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c26-full-540.webp 540w, ../../img/c26-full-900.webp 900w", "../../img/c26-full-540.webp", 1080, 1592], "angles": [], "src": 1011, "pick": false, "page": ""}, {"no": 77, "price": 2450, "from": false, "types": ["boxes"], "title": "Коробка с голубыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c77-full-540.webp 540w, ../../img/c77-full-900.webp 900w", "../../img/c77-full-540.webp", 1080, 1801], "angles": [], "src": 1166, "pick": false, "page": ""}, {"no": 81, "price": 2500, "from": false, "types": ["bouquets"], "title": "Персиковые хризантемы с хлопком", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c81-full-540.webp 540w, ../../img/c81-full-900.webp 900w", "../../img/c81-full-540.webp", 1080, 1920], "angles": [], "src": 1174, "pick": false, "page": ""}, {"no": 78, "price": 2500, "from": false, "types": ["boxes"], "title": "Сумочка с белыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c78-full-540.webp 540w, ../../img/c78-full-900.webp 900w", "../../img/c78-full-540.webp", 1080, 1777], "angles": [], "src": 1167, "pick": false, "page": ""}, {"no": 29, "price": 2580, "from": false, "types": ["bouquets"], "title": "Сиреневые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c29-full-540.webp 540w, ../../img/c29-full-900.webp 900w", "../../img/c29-full-540.webp", 1080, 1920], "angles": [], "src": 1025, "pick": false, "page": ""}, {"no": 51, "price": 2600, "from": false, "types": ["bouquets"], "title": "Белая гортензия и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c51-full-540.webp 540w, ../../img/c51-full-900.webp 720w", "../../img/c51-full-540.webp", 720, 1280], "angles": [], "src": 1098, "pick": false, "page": ""}, {"no": 15, "price": 2950, "from": false, "types": ["bouquets"], "title": "Белые хризантемы с бантиками", "onPhoto": "\"Трендовый букет с бантиками\"", "pn": "", "desc": "", "full": ["../../img/c15-full-540.webp 540w, ../../img/c15-full-900.webp 900w", "../../img/c15-full-540.webp", 1080, 1649], "angles": [], "src": 978, "pick": false, "page": "catalog/buket-15/"}, {"no": 46, "price": 3450, "from": false, "types": ["bouquets"], "title": "Персиковые розы и белые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c46-full-540.webp 540w, ../../img/c46-full-900.webp 900w", "../../img/c46-full-540.webp", 1080, 1920], "angles": [], "src": 1078, "pick": false, "page": ""}, {"no": 70, "price": 3900, "from": false, "types": ["bouquets"], "title": "Крупные фиолетовые хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c70-full-540.webp 540w, ../../img/c70-full-900.webp 900w", "../../img/c70-full-540.webp", 1440, 1920], "angles": [], "src": 1153, "pick": false, "page": ""}, {"no": 17, "price": 3900, "from": false, "types": ["bouquets"], "title": "Лилии и хризантемы в зелёном", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c17-full-540.webp 540w, ../../img/c17-full-900.webp 900w", "../../img/c17-full-540.webp", 1080, 1862], "angles": [], "src": 984, "pick": false, "page": ""}, {"no": 75, "price": 4200, "from": false, "types": ["boxes"], "title": "Корзинка: сиреневые хризантемы и белые розы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c75-full-540.webp 540w, ../../img/c75-full-900.webp 900w", "../../img/c75-full-540.webp", 1080, 1667], "angles": [], "src": 1162, "pick": false, "page": ""}, {"no": 38, "price": 4200, "from": false, "types": ["bouquets"], "title": "Розовый с бордовыми хризантемами", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c38-full-540.webp 540w, ../../img/c38-full-900.webp 900w", "../../img/c38-full-540.webp", 1125, 1816], "angles": [], "src": 1053, "pick": false, "page": ""}, {"no": 87, "price": 6900, "from": false, "types": ["boxes"], "title": "Корзина: красные розы и хризантемы", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c87-full-540.webp 540w, ../../img/c87-full-900.webp 900w", "../../img/c87-full-540.webp", 1080, 1466], "angles": [], "src": 1180, "pick": false, "page": ""}, {"no": 63, "price": 7500, "from": false, "types": ["boxes"], "title": "Корзина: хризантемы и гвоздики", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c63-full-540.webp 540w, ../../img/c63-full-900.webp 900w", "../../img/c63-full-540.webp", 1080, 1524], "angles": [], "src": 1135, "pick": false, "page": ""}, {"no": 44, "price": 7500, "from": false, "types": ["bouquets"], "title": "Тёмные хризантемы в розовом", "onPhoto": "", "pn": "", "desc": "", "full": ["../../img/c44-full-540.webp 540w, ../../img/c44-full-900.webp 900w", "../../img/c44-full-540.webp", 1065, 1417], "angles": [], "src": 1074, "pick": false, "page": ""}], "quick": {}, "page": {"id": "cat_chrysanthemums", "root": "../../", "fixed": {"w": "букет с хризантемами"}, "back": "К букетам"}}</script>
 <script>
 (() => {
   "use strict";
@@ -1407,6 +1423,23 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   const P = new URLSearchParams(location.search);
   const NONAV = P.has("nonav");
   D.documentElement.classList.add("js");
+  const fitHeads = () => {
+    for (const h of D.querySelectorAll("h1, h2")) {
+      h.style.fontSize = ""; h.style.overflowWrap = "";
+      if (!D.documentElement.classList.contains("fs-big") || h.clientWidth < 4) continue;
+      h.style.overflowWrap = "normal";
+      if (h.scrollWidth <= h.clientWidth + 1) { h.style.overflowWrap = ""; continue; }
+      const c0 = parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = c0 + "px";
+      let d = c0 * c0 / parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = d + "px";
+      for (let i = 0; i < 12 && h.scrollWidth > h.clientWidth + 1; i++) { d *= 0.95; h.style.fontSize = d + "px"; }
+      if (h.scrollWidth > h.clientWidth + 1) h.style.overflowWrap = "";
+    }
+  };
+  const bigText = () => { D.documentElement.classList.toggle("fs-big", parseFloat(getComputedStyle(D.body).fontSize) >= 15.5 * 1.35); fitHeads(); };
+  bigText(); addEventListener("resize", bigText);
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(bigText);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   const rub = n => nb(n) + " ₽";
@@ -1729,10 +1762,10 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     } catch (e) { return false; }
   }
   const status = t => { $("#status").textContent = t; };
-  const SENT = "Заказ уйдёт, только когда вы нажмёте «Отправить» в чате.";
+  const SENT = "Заказ уйдёт, только когда вы нажмёте \"Отправить\" в чате.";
   $("#copyMsg").addEventListener("click", async () => {
     if (await copyText(message())) status("Текст скопирован. Откройте чат, вставьте текст и отправьте. " + SENT);
-    else { selectMsg(); status("Скопировать автоматически не вышло: текст выделен — скопируйте его вручную и вставьте в чат."); }
+    else { selectMsg(); status("Скопировать автоматически не вышло: текст выделен - скопируйте его вручную и вставьте в чат."); }
   });
   $("#send").addEventListener("click", async e => {
     const a = e.target.closest("[data-send]"); if (!a) return;
@@ -1741,7 +1774,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
     if (!ok) selectMsg();
     status(`Открываем чат ${ch.label}. ` + (ok
       ? (ch.prefill === "text" ? "Текст скопирован: если он не появился в поле ввода, вставьте его. " : "Текст скопирован, вставьте его в чат. ")
-      : "Скопировать автоматически не вышло: текст выделен — скопируйте его вручную. ") + SENT);
+      : "Скопировать автоматически не вышло: текст выделен - скопируйте его вручную. ") + SENT);
   });
   $("#callBtn").addEventListener("click", e => {
     if (NONAV) e.preventDefault();
@@ -1797,7 +1830,7 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
   if (more) more.addEventListener("click", () => { $("#revGrid").classList.add("all"); more.hidden = true; });
   $$(".phrase").forEach(b => b.addEventListener("click", async () => {
     const ok = await copyText(b.dataset.phrase);
-    $("#phStatus").textContent = ok ? `Скопировано: «${b.dataset.phrase}». Вставьте в сообщение флористу.` : "Не получилось скопировать — выделите фразу вручную.";
+    $("#phStatus").textContent = ok ? `Скопировано: "${b.dataset.phrase}". Вставьте в сообщение флористу.` : "Не получилось скопировать - выделите фразу вручную.";
   }));
 })();
 
