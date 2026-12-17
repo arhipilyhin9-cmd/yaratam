@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6TfxtuZi8ilUGGmADh2mXT8hNdXc/iDrlwv69D8ZMVg=' 'sha256-79qSLL+92GoRMsooh4Wd1fosqvjObApeI1nnlTc76zk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6TfxtuZi8ilUGGmADh2mXT8hNdXc/iDrlwv69D8ZMVg=' 'sha256-Dg6Zf2Fg+P1dAjmb5Oh3+RPbIuR+dM3Xn1DQ7ZTBD9A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Демо · Контакты цветочного магазина Яратам Flowers - Сахарова, 15, Азино, Казань</title>
 <meta name="description" content="Цветочный магазин Яратам Flowers в Казани: ул. Академика Сахарова, 15, Азино-1. Работаем без выходных. Телефон, MAX, WhatsApp, Telegram и маршрут на Яндекс Картах и в 2ГИС.">
@@ -581,24 +581,56 @@ h3{text-wrap:balance}
 .hdr-nav a[aria-current="page"]{background:var(--gd);color:var(--cream)}
 .hdr-nav a[aria-current="page"]:hover{background:var(--gd);color:var(--cream)}
 .hdr-nav a[aria-current="true"]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
-.mnav{position:static;flex:none}
-.mnav>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 11px;border-radius:999px;background:var(--gd);color:var(--cream);font:600 14px/1 var(--fb);list-style:none;cursor:pointer;user-select:none}
+.mnav{flex:none}
+.mnav>summary{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 11px;border-radius:999px;background:var(--gd);color:var(--cream);font:600 14px/1 var(--fb);list-style:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .mnav>summary::-webkit-details-marker{display:none}
 .mnav>summary .ic{width:20px;height:20px}
-.mnav>summary span{display:none}
-.mnav[open]>summary{background:var(--gx)}
+.mnav .mn-t,.mnav .mn-x,.mnav[open] .mn-o{display:none}
+.mnav[open] .mn-x{display:block}
 .mnav>summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.mnav-p{position:absolute;z-index:60;left:var(--pad);right:var(--pad);top:calc(100% - 8px);display:grid;padding:8px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(20,30,22,.45);max-height:calc(100svh - 90px);overflow-y:auto}
-.mnav-p a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 14px;border-radius:10px;color:var(--ink);font:500 16px/1.2 var(--fb);text-decoration:none}
-.mnav-p a:hover{background:var(--cream)}
-.mnav-p a[aria-current="page"]{background:var(--cream);color:var(--gd);font-weight:700}
-.mnav-p small{font:500 13px/1 var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
-.mnav-cat{font:400 21px/1.2 var(--fd)!important;color:var(--gd)!important}
-.mnav-sub{display:grid;margin:0 0 6px 14px;padding:2px 0 6px 10px;border-left:2px solid var(--line);border-bottom:1px solid var(--line)}
-.mnav-sub a{min-height:44px;font-size:15px}
-.hdr-in{position:relative}
-@media (min-width:480px){.mnav>summary span{display:inline}.mnav>summary{padding:0 16px 0 13px}}
-@media (min-width:640px){.mnav-p{left:auto;width:min(380px,calc(100vw - 2*var(--pad)))}}
+.mnav[open]>summary{position:fixed;top:12px;right:var(--pad);z-index:93;background:var(--paper);color:var(--gd);box-shadow:inset 0 0 0 1.5px var(--line)}
+html:has(.mnav[open]){overflow:hidden}                                
+.mnav-bg{display:none}
+.mnav-p{position:fixed;z-index:92;inset:0;display:flex;flex-direction:column;gap:12px;padding:0 var(--pad) max(16px,env(safe-area-inset-bottom));background:var(--cream);overflow-y:auto;overscroll-behavior:contain}
+.mnav-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;flex:none;min-height:78px;margin:0 calc(-1*var(--pad));padding:0 calc(var(--pad) + 56px) 10px var(--pad);background:var(--cream)}
+.mnav-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--tul) 0 50%/14px 10px repeat-x;opacity:.75;border-top:1px solid var(--line)}
+.mnav-logo{flex:none;border-radius:8px}
+.mnav-logo img{width:auto;height:46px}
+.mnav-where{font-size:12.5px;line-height:1.3;color:var(--mute)}
+.mnav-n{display:grid;gap:10px}
+.mnav-all{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:10px 18px;border-radius:14px;background:var(--gd);color:var(--cream);text-decoration:none}
+.mnav-all span{display:grid;font:400 25px/1.1 var(--fd)}
+.mnav-all small{margin-top:4px;font:500 13px/1.3 var(--fb);color:var(--on-g2)}
+.mnav-all .ic{width:22px;height:22px;color:var(--gold)}
+.mnav-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 10px}
+.mnav-tiles a{display:grid;gap:6px;padding-bottom:2px;border-radius:12px;color:var(--ink);text-decoration:none}
+.mnav-tiles img{-webkit-user-drag:none;user-select:none;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--sand)}
+.mnav-tiles a[aria-current="page"] img{outline:2px solid var(--gd);outline-offset:2px}
+.mt-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;padding:0 2px;font:400 18px/1.15 var(--fd);color:var(--gd)}
+.mt-t small{font:500 12.5px/1 var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
+.mt-t .ic{width:15px;height:15px;align-self:center;color:var(--gold)}
+.mnav-bud{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:56px;padding:14px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--gd);text-decoration:none}
+.mnav-bud b{font:400 23px/1 var(--fd)}
+.mnav-bud small{font:500 13px/1.2 var(--fb);color:var(--mute)}
+.mnav-bud .ic{align-self:center;margin-left:auto;color:var(--gold)}
+.mnav-links{display:grid}
+.mnav-links a{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);font:500 17px/1.2 var(--fb);color:var(--ink);text-decoration:none}
+.mnav-links li:last-child a{border-bottom:0}
+.mnav-links a[aria-current="page"]{color:var(--gd);font-weight:700}
+.mnav-links .ic{width:17px;height:17px;color:var(--gold)}
+.mnav-tel{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;min-height:44px;margin-top:auto;font:400 20px/1 var(--fd);color:var(--gd);text-decoration:none}
+.mnav-tel .ic{color:var(--g)}
+.mnav-p a:active,.mnav-p a.go{opacity:.62}                          
+@media (hover:hover){.mnav-links a:hover,.mnav-bud:hover,.mnav-tel:hover{color:var(--g)}.mnav-tiles a:hover img{filter:brightness(1.05)}.mnav-all:hover{background:var(--gx)}}
+@media (prefers-reduced-motion:no-preference){.mnav[open] .mnav-p{animation:mnavIn .32s var(--ease) both}}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}}
+@media (min-width:640px){
+  .mnav-p{left:auto;width:min(460px,100vw);box-shadow:-30px 0 60px -30px rgba(20,30,22,.45)}
+  .mnav[open] .mnav-bg{display:block;position:fixed;inset:0;z-index:91;background:rgba(30,43,32,.36)}
+  @media (prefers-reduced-motion:no-preference){.mnav[open] .mnav-p{animation-name:mnavSide}}
+}
+@keyframes mnavSide{from{opacity:.4;transform:translateX(24px)}}
+@media (min-width:480px){.mnav .mn-t{display:inline}.mnav[open] .mn-t{display:none}.mnav>summary{padding:0 16px 0 13px}.mnav[open]>summary{padding:0 11px}}
 @media (min-width:1100px){.mnav{display:none}}
 a.hb,a.oq{text-decoration:none}
 a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:2px}
@@ -754,6 +786,86 @@ a.hb:focus-visible,a.oq:focus-visible{outline:3px solid var(--g);outline-offset:
 .card-l{flex-wrap:wrap}                                              
 .maps a{white-space:nowrap}                                          
 body{overflow-wrap:break-word}                                       
+.cat-head:not(.cc) .cc-t{display:contents}
+.cc{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:2px 0 16px}
+.cc::before{content:"";position:absolute;z-index:-1;inset:-16px calc(50% - 50vw) 0;background:var(--cream);border-bottom:1px solid var(--line)}
+.cc-rozy::before,.cc-101-roza::before{background:var(--blush)}
+.cc-hrizantemy::before{background:var(--sand)}
+.cc .cc-t{min-width:0}
+.cc .lead{max-width:46ch}
+.cc-ph{display:flex;gap:10px}
+.cc-ph img{width:104px;height:132px;object-fit:cover;border-radius:12px;background:var(--sand)}
+.cc-ph img+img{display:none}
+.cc-sum{display:block;margin-top:2px;font-size:1.55em;line-height:1.02;letter-spacing:-.015em}
+.cat-page:has(.cc) .filters{margin-top:16px}
+@media (min-width:760px){
+  .cc{gap:24px;padding-bottom:22px}
+  .cc-ph img{width:150px;height:188px}
+  .cc-ph img+img{display:block}
+}
+@media (min-width:1100px){
+  .cc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;padding:6px 0 26px}
+  .cc::before{inset:-24px calc(50% - 50vw) 0}
+  .cc-ph{gap:14px}
+  .cc-ph img{width:176px;height:214px}
+  .cc-ph img:first-child{transform:translateY(-10px)}
+  .cc .lead{font-size:15.5px;margin-top:10px}
+  .cc-sum{font-size:1.7em}
+}
+.dh{display:grid;gap:16px;margin-bottom:12px}
+.dh-t h1,.rv-page h1,.ct-card h1{font:400 32px/1.1 var(--fd);color:var(--gd);letter-spacing:-.012em;text-wrap:balance}
+.dh-t .lead{max-width:60ch;margin-top:8px;font-size:15px}
+.dterms .dt-main{gap:8px;background:var(--gd);border-color:var(--gd);color:var(--on-g)}
+.dt-main h2{color:var(--on-g2)}
+.dt-main .dt-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;color:var(--cream)}
+.dt-main .dt-v b{font:400 54px/1 var(--fd);letter-spacing:-.02em}
+.dt-main .dt-v span:not(.sr){font:400 22px/1.2 var(--fd)}
+.dt-main p:not(.dt-v){color:var(--on-g2)}
+@media (min-width:760px){.dh-t h1,.rv-page h1,.ct-card h1{font-size:40px}}
+@media (min-width:1100px){
+  .dh{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:40px;margin-bottom:14px}
+  .dh-t h1,.rv-page h1,.ct-card h1{font-size:52px}
+  .dt-main{padding:28px 32px}
+  .dt-main .dt-v b{font-size:72px}
+  .dt-main .dt-v span:not(.sr){font-size:26px}
+  .dterms .dt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.reviews:not(.rv-page) .rev-score{order:-1}
+.reviews a.more-btn{display:inline-flex;gap:8px;margin-top:14px}
+.rv-page{padding-top:22px}
+.rv-page .rev-h .sub{margin-top:8px}
+.rv-page .score>b{font-size:84px}
+.rv-next{background:var(--cream);padding:0 0 56px}
+.rv-next .w{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:1100px){
+  .rv-page{padding-top:34px}
+  .rv-page .score>b{font-size:112px}
+  .rv-next{padding-bottom:80px}
+}
+.ct-card .lead{margin:8px 0 18px;max-width:48ch;font-size:15px}
+.fs-big .mnav-tiles{grid-template-columns:minmax(0,1fr)}
+.fs-big .mnav-tiles a{grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px}
+.fs-big .mnav-tiles img{aspect-ratio:1}
+.fs-big .mnav-where{display:none}
+.mt-t,.mnav-bud{overflow-wrap:break-word}
+.cc-sum{line-height:1.08;margin-top:.06em}
+@media (min-width:1100px){
+  .rv-page .rev-top{grid-template-columns:minmax(0,1fr) auto minmax(300px,.7fr)}
+  .rev-score .score>span{min-width:17ch}
+}
+@media (min-width:1100px){.reviews:not(.rv-page) .grid-rev{columns:3;column-gap:48px}}
+.dt-main .dt-v{row-gap:10px}
+.dt-main .dt-v b{line-height:1.08}
+.score{flex-wrap:wrap}
+.fs-big .rv-page .score>b{font-size:56px}
+.skip:not(:focus){top:0;transform:translateY(-120%)}
+.fs-big .cc-sum{font-size:1em}
+@media (max-width:1099.98px){
+  .cc{display:flex;flex-wrap:wrap;align-items:center}
+  .cc .cc-t{flex:1 1 0;min-width:min-content}
+}
+.cc-sum{overflow-wrap:normal;word-break:keep-all}
+@media (max-width:1099.98px){.fs-big .cc .cc-t{flex-basis:100%;min-width:0}}   
 
 </style>
 </head>
@@ -808,15 +920,33 @@ body{overflow-wrap:break-word}
       <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>9:00-21:00<span class="hide-s">&nbsp;без выходных</span></span>
     </div>
     <nav class="hdr-nav" aria-label="Разделы">
-<a href="../catalog/">Каталог</a><a href="../delivery/">Доставка и оплата</a><a href="../delivery/#remote">Из другого города</a><a href="../#reviews">Отзывы</a><a href="../contacts/" aria-current="page">Контакты</a>    </nav>
+<a href="../catalog/">Каталог</a><a href="../delivery/">Доставка и оплата</a><a href="../reviews/">Отзывы</a><a href="../contacts/" aria-current="page">Контакты</a>    </nav>
     <a class="hdr-tel" href="tel:+79874059669" aria-label="Позвонить +7 987 405-96-69"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 987 405-96-69</span></a>
     <details class="mnav" id="mnav">
-      <summary aria-label="Меню разделов"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Меню</span></summary>
-      <nav class="mnav-p" aria-label="Разделы">
-        <a class="mnav-cat" href="../catalog/">Каталог<small>133 букета</small></a>
-        <ul class="mnav-sub">
-<li><a href="../catalog/rozy/">Розы<small>40</small></a></li><li><a href="../catalog/101-roza/">101 роза<small>3</small></a></li><li><a href="../catalog/hrizantemy/">Хризантемы<small>32</small></a></li><li><a href="../catalog/korobki-i-korziny/">Коробки и корзины<small>53</small></a></li><li><a href="../catalog/do-3000/">До 3 000 ₽<small>40</small></a></li>        </ul>
-<a href="../delivery/">Доставка и оплата</a><a href="../delivery/#remote">Из другого города</a><a href="../#reviews">Отзывы</a><a href="../contacts/" aria-current="page">Контакты</a>      </nav>
+      <summary aria-label="Меню разделов"><svg class="ic mn-o" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic mn-x" aria-hidden="true"><use href="#i-x"/></svg><span class="mn-t">Меню</span></summary>
+      <span class="mnav-bg" aria-hidden="true"></span>
+      <div class="mnav-p">
+        <div class="mnav-top">
+          <a class="mnav-logo" href="../" aria-label="Яратам Flowers, на главную"><img src="../img/logo-280.webp" width="794" height="732" alt="" loading="lazy" decoding="async"></a>
+          <span class="mnav-where">Сахарова, 15 · 9:00-21:00</span>
+        </div>
+        <nav class="mnav-n" aria-label="Разделы">
+          <a class="mnav-all" href="../catalog/"><span>Все букеты<small>133 букета с ценами</small></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <ul class="mnav-tiles">
+<li><a href="../catalog/rozy/">
+<img draggable="false" src="../img/c61-240.webp" srcset="../img/c61-240.webp 240w, ../img/c61-360.webp 360w, ../img/c61-540.webp 540w" sizes="(min-width:640px) 200px, 45vw" width="1080" height="1440" alt="" loading="lazy" decoding="async" style="object-position:50% 38%">              <span class="mt-t">Розы<small>40</small></span>
+            </a></li><li><a href="../catalog/101-roza/">
+<img draggable="false" src="../img/c7-240.webp" srcset="../img/c7-240.webp 240w, ../img/c7-360.webp 360w, ../img/c7-540.webp 540w" sizes="(min-width:640px) 200px, 45vw" width="1080" height="1440" alt="" loading="lazy" decoding="async" style="object-position:50% 40%">              <span class="mt-t">101 роза<small>3</small></span>
+            </a></li><li><a href="../catalog/hrizantemy/">
+<img draggable="false" src="../img/c70-240.webp" srcset="../img/c70-240.webp 240w, ../img/c70-360.webp 360w, ../img/c70-540.webp 540w" sizes="(min-width:640px) 200px, 45vw" width="1440" height="1920" alt="" loading="lazy" decoding="async" style="object-position:50% 42%">              <span class="mt-t">Хризантемы<small>32</small></span>
+            </a></li><li><a href="../catalog/korobki-i-korziny/">
+<img draggable="false" src="../img/c62-240.webp" srcset="../img/c62-240.webp 240w, ../img/c62-360.webp 360w, ../img/c62-540.webp 540w" sizes="(min-width:640px) 200px, 45vw" width="1080" height="1440" alt="" loading="lazy" decoding="async" style="object-position:50% 45%">              <span class="mt-t">Коробки и корзины<small>53</small></span>
+            </a></li>          </ul>
+<a class="mnav-bud" href="../catalog/do-3000/"><b>До 3 000 ₽</b><small>40 букетов</small></a>          <ul class="mnav-links">
+<li><a href="../">Главная</a></li><li><a href="../delivery/">Доставка и оплата</a></li><li><a href="../reviews/">Отзывы</a></li><li><a href="../contacts/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#tulip"/></svg>Контакты</a></li>          </ul>
+        </nav>
+        <a class="mnav-tel" href="tel:+79874059669"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+7 987 405-96-69</a>
+      </div>
     </details>
   </div>
 </header>
@@ -833,13 +963,10 @@ body{overflow-wrap:break-word}
 
 <section class="contacts ct-page" id="contacts" aria-labelledby="pgH">
   <div class="w">
-    <div class="page-head-in">
-      <h1 id="pgH">Контакты</h1>
-      <p class="lead">Цветочный магазин Яратам Flowers в Казани. Заказ удобнее всего в MAX: флорист ответит в чате.</p>
-    </div>
     <div class="ct-grid">
       <div class="ct-card">
-        <h2 class="h2">Магазин на Сахарова</h2>
+        <h1 id="pgH">Контакты</h1>
+        <p class="lead">Цветочный магазин Яратам Flowers в Казани. Заказ удобнее всего в MAX: флорист ответит в чате.</p>
 <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Казань, ул. Академика Сахарова, 15</b>1 этаж · Азино-1, Советский район</span></p>
 <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Ежедневно 9:00-21:00</b>Самовывоз в часы работы</span></p>
 <div class="ct-phones">
@@ -863,7 +990,7 @@ body{overflow-wrap:break-word}
         <img src="../img/logo-280.webp" srcset="../img/logo-280.webp 280w, ../img/logo-560.webp 560w" sizes="220px" width="794" height="732" alt="" loading="lazy">
         <p>&#34;Яратам&#34; по-татарски - &#34;люблю&#34;</p>
         <div class="award"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span>"Хорошее место - 2026"<small>Яндекс Карты</small></span></div>
-        <a class="link-arr" href="../#reviews">5,0 на Яндекс Картах, отзывы покупателей <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link-arr" href="../reviews/">5,0 на Яндекс Картах, отзывы покупателей <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -951,7 +1078,7 @@ body{overflow-wrap:break-word}
       <span>Цветочный магазин · Казань, Сахарова, 15 · ежедневно 9:00-21:00</span>
     </div>
     <nav aria-label="Разделы внизу">
-      <a href="../catalog/">Каталог</a><a href="../catalog/rozy/">Розы</a><a href="../catalog/101-roza/">101 роза</a><a href="../catalog/hrizantemy/">Хризантемы</a><a href="../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../catalog/do-3000/">До 3 000 ₽</a><a href="../delivery/">Доставка и оплата</a><a href="../delivery/#remote">Из другого города</a><a href="../#reviews">Отзывы</a><a href="../contacts/">Контакты</a>
+      <a href="../catalog/">Каталог</a><a href="../catalog/rozy/">Розы</a><a href="../catalog/101-roza/">101 роза</a><a href="../catalog/hrizantemy/">Хризантемы</a><a href="../catalog/korobki-i-korziny/">Коробки и корзины</a><a href="../catalog/do-3000/">До 3 000 ₽</a><a href="../delivery/">Доставка и оплата</a><a href="../delivery/#remote">Из другого города</a><a href="../reviews/">Отзывы</a><a href="../contacts/">Контакты</a>
     </nav>
     <p class="ftr-demo">Демо-версия сайта, закрыта от поиска. Букеты и цены - из канала магазина в MAX (5 декабря 2026), отзывы и рейтинг - с Яндекс Карт. Сайт не отправляет и не хранит данные.</p>
   </div>
@@ -1000,9 +1127,18 @@ body{overflow-wrap:break-word}
   const O = { item: null, occ: OCCS.includes(P.get("o")) ? P.get("o") : null, help: false, when: null, date: "", get: null, photo: true, remote: false, budget: "" };
   const mnav = $("#mnav");
   if (mnav) {
-    D.addEventListener("click", e => { if (mnav.open && !mnav.contains(e.target)) mnav.open = false; });
-    mnav.addEventListener("keydown", e => { if (e.key === "Escape" && mnav.open) { mnav.open = false; mnav.querySelector("summary").focus(); } });
-    mnav.addEventListener("click", e => { if (e.target.closest("a")) mnav.open = false; });
+    const shut = () => { mnav.open = false; $$(".mnav-p .go").forEach(a => a.classList.remove("go")); };
+    D.addEventListener("click", e => { if (mnav.open && !mnav.contains(e.target)) shut(); });
+    mnav.addEventListener("keydown", e => { if (e.key === "Escape" && mnav.open) { shut(); mnav.querySelector("summary").focus(); } });
+    mnav.addEventListener("focusout", e => { if (mnav.open && e.relatedTarget && !mnav.contains(e.relatedTarget)) shut(); });
+    mnav.addEventListener("click", e => {
+      if (e.target.closest(".mnav-bg")) { shut(); return; }
+      const a = e.target.closest("a[href]"); if (!a) return;
+      const u = new URL(a.href, location.href);
+      if (u.pathname === location.pathname && u.search === location.search && u.hash) shut();
+      else a.classList.add("go");
+    });
+    addEventListener("pageshow", e => { if (e.persisted) shut(); });
   }
   const FILT = !!$("#filters");
   const has = (sel, attr, v) => $$(sel).some(el => el.dataset[attr] === v);
@@ -1366,9 +1502,12 @@ body{overflow-wrap:break-word}
   const h0 = fromHash();
   if (h0 !== null) openDlg(h0, false, buyHash());
   const KEY = () => "yaratam-scroll:" + location.pathname + location.search;
+  const NAV = ((performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {}).type
+    || (performance.navigation && performance.navigation.type === 2 ? "back_forward" : "navigate");
   addEventListener("pagehide", () => { try { sessionStorage.setItem(KEY(), String(scrollY)); } catch (e) {  } });
   addEventListener("load", () => {
-    try { const y = +sessionStorage.getItem(KEY()); if (y && scrollY === 0 && !dlg.open) scrollTo(0, y); } catch (e) {  }
+    if (NAV !== "back_forward") return;
+    try { const y = +sessionStorage.getItem(KEY()); if (y && scrollY === 0) { if (dlg.open) pageY = y; scrollTo({ top: y, behavior: "instant" }); } } catch (e) {  }
   });
   const more = $("#revMore");
   if (more) more.addEventListener("click", () => { $("#revGrid").classList.add("all"); more.hidden = true; });
